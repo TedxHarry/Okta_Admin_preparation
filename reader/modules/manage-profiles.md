@@ -6,6 +6,16 @@ Read the profiles Okta stores, define the attributes each user type needs, and t
 
 [Standalone hands-on labs](manage-profiles/hands-on-labs.md) · [Source and lab plan](manage-profiles/source-and-lab-plan.md)
 
+## Start with one field
+
+Suppose an employee's Department is Finance in HR but Sales in Okta. Before making any change, find where each value lives and who is allowed to supply it.
+
+**Follow the logic:** Source record → imported or linked account → source priority → inbound mapping → saved Okta user profile → outbound mapping → app user profile → optional target provisioning or sign-in claim.
+
+**What to prove:** The identity link and the value at every stage. A mapping preview tells you what an expression produces; it does not, by itself, prove the receiving application was updated.
+
+Begin with [Lesson 1](manage-profiles/01-read-the-three-profile-types.md), then practice one attribute through multiple stages instead of memorizing schema options.
+
 ## Lessons
 
 1. [Read the three profile types](manage-profiles/01-read-the-three-profile-types.md)

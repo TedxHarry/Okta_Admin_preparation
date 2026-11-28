@@ -6,6 +6,12 @@ Learn Okta groups from first principles, then practice every stage of their life
 
 [Open all nine hands-on labs](manage-groups/hands-on-labs.md){ .md-button }
 
+## How to study these lessons
+
+Start with a user who needs an application. Follow **user → group membership → group-based app assignment → optional provisioning → sign-in → target application permissions**. After you understand the first flow, compare what happens when the user belongs to two groups or when membership comes from AD instead of Okta.
+
+Every lab should let you predict a change and verify the exact records afterward. The [boot camp primer](manage-groups/00-understand-groups-and-access-flow.md) teaches this from first principles before the nine deeper lessons.
+
 ## What you will be able to do
 
 By the end of this module, you should be able to take a group-related access request and answer four questions with evidence: **Who is the user? Which group and membership path applies? What access does the group assign? What changed in the target app or sign-in policy?**

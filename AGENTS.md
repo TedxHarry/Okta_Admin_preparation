@@ -1,3 +1,11 @@
+# Course-wide teaching style
+
+The course author prefers the explanatory style demonstrated in the Manage Groups boot camp primer: **what is it → why does it exist → how does the data or decision flow → worked example → hands-on lab → troubleshooting → quiz → mastery**. Preserve the full technical content, official references, existing tabs, labs, screenshots, and exam objectives. Make each lesson's opening easy enough for a complete beginner, then retain the deeper operational detail. Explain what changes, why it changes, and where to verify each stage.
+
+Use a short concrete example with consistent objects within the lesson. Do not write vague motivational introductions, long lists of jargon, or a repeating named persona across every lesson. Distinguish assignment, provisioning, authentication, and downstream authorization. State prerequisites and limits rather than claiming every feature is available in every org. Prefer clear connected English; the goal is actual understanding, not rote memorization.
+
+See [COURSE_BOOTCAMP_PROMPT.md](COURSE_BOOTCAMP_PROMPT.md) for the full production checklist and [reader/learning-method.md](reader/learning-method.md) for the learner-facing guide.
+
 # Course screenshot guidance
 
 Use wide or full screenshots in lessons and labs so readers can see where each control lives. Keep the page heading, relevant sidebar or breadcrumb, and target control in the same view whenever the layout permits. Show the navigation path nearby when it helps readers identify the page.

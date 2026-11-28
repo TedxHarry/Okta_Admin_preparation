@@ -1,6 +1,6 @@
 # Okta Administrator preparation
 
-Start with [Module 1 · Manage Users](reader/modules/manage-users.md). Each lesson combines theory, practice, and questions that ask you to explain the outcome.
+Start with [Module 1 · Manage Users](reader/modules/manage-users.md). The course teaches each feature through a plain explanation, logical flow, worked example, hands-on evidence, and a mastery check. [Read the learner guide](reader/learning-method.md).
 
 ## Course outline
 
