@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start with the idea: What happens between creating a user and their first sign-in?
+
+    Creating a user saves an Okta account. Activation starts the process of making that account usable, and the first sign-in checks the account's state and the requirements of the applicable policies. These events can happen at different times.
+
+    Imagine an administrator saves an account on Monday but selects activation later. The record appears in **People** on Monday even though the new employee cannot sign in yet. The administrator must distinguish a saved account from one that has completed activation.
+
+    ### Follow the logical flow
+
+    1. Decide whether the employee should be created manually or through an existing import process.
+    2. Enter the correct login, email, type, and any approved initial groups.
+    3. Save the account and inspect its initial status.
+    4. Start activation using the intended method, then have the test user complete any required setup.
+    5. Verify the final status and a new sign-in rather than treating **Save** as evidence of access.
+
+    **What to remember:** You must be able to predict the next outcome and point to the screen or event that proves it. The sections below explain the settings and exceptions in more detail.
+
     When you add someone in Okta, there are three moments to keep straight. **Creation** saves their account. **Activation** starts or completes the steps that make the account available for use. **First sign-in** is when the person actually tries to get in and Okta applies the sign-in requirements. These moments can happen together or at different times. That is why you can find someone in **Directory → People** before they can sign in. [Okta · Manage users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-people.htm) · [Okta · User account status](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-end-user-states.htm)
 
     ## What you enter in Add Person
@@ -82,6 +98,12 @@
     **Troubleshooting.** For a missing setup email, confirm the account status, address, and mailbox before using the resend action. If an **Active** user is prompted to set up a method, check authenticator enrollment policy.
 
     **Exam focus.** Compare creation, activation, and first sign-in as separate events. AD-sourced activation has directory-specific settings and belongs in the [exam coverage map](../../exam/coverage.md).
+
+    ### Lesson completion checklist
+
+    - [ ] Explain why a user can exist without being able to sign in.
+    - [ ] Predict what changes when you choose activation now versus later.
+    - [ ] Find the evidence that activation and first sign-in completed.
 
 === "Quiz"
 

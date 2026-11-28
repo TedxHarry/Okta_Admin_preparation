@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start with the idea: Why do we inspect the user record first?
+
+    An employee says that an application is missing. Before changing any access, identify the exact Okta account. A person, their Okta account, the values on its profile, and the apps assigned to it are related, but they are not the same record.
+
+    Suppose two users have similar display names. Changing the wrong account can create a new problem. The username and unique user ID identify the record; its status helps explain sign-in; its group and app views explain assigned access.
+
+    ### Follow the logical flow
+
+    1. Find the employee in **Directory → People** and confirm the username and user ID.
+    2. Read the **Status** before assuming the account can sign in.
+    3. Open **Profile** to inspect the saved information and, when relevant, its source.
+    4. Open **Groups** and **Applications** to identify the actual route to an app.
+    5. Compare the finding with the affected app and an appropriate log event before making a change.
+
+    **What to remember:** You must be able to predict the next outcome and point to the screen or event that proves it. The sections below explain the settings and exceptions in more detail.
+
     Open **Directory → People** in the Okta Admin Console. When you select a person, you’ll see their name, a status, and places to look for more information. Before changing anything, learn to answer four questions. Which account is this? What state is it in? Where did its information come from? What access does it have? Each answer comes from a different part of the record. [Okta · Manage users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-people.htm)
 
     ## The person, the account, and the profile
@@ -96,6 +112,12 @@
     | **Suspended** or **Deactivated** (`DEPROVISIONED`) | Review the lifecycle action. Suspension retains assignments. Completed deactivation removes them. |
 
     **Exam focus.** A status, Okta sign-in, app assignment, and target-app access are four different checks. A successful result in one view answers only that view's question.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain the difference between the person, the account, and the profile.
+    - [ ] Show how you would distinguish two similarly named users.
+    - [ ] Prove both the current account status and the route by which an app is assigned.
 
 === "Quiz"
 
