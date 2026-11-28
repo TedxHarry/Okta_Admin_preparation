@@ -1,14 +1,10 @@
-# Module 2 · Manage Groups hands-on labs
+# Manage Groups: Hands-on labs
 
-[Start the end-to-end Manage Groups project](group-access-project.md){ .md-button .md-button--primary }
+Use a disposable Okta Identity Engine test org and separate administrator and test-user browser sessions. Each exercise specifies its test objects and verification steps.
 
-Choose a lab to jump to its full instructions on this page. Work in a disposable Okta Identity Engine test org and use separate admin and test-user browser sessions. The screenshots show the controls for each step. Use the lab names and values in the instructions.
+Labs 1–6 use native groups, rules, and Bookmark App assignments. Lab 7 requires a directory or application supporting group import. Lab 8 requires a supported provisioning connector. Lab 9 requires a working SAML or OIDC test app. Sample records support exercises when the integration is unavailable.
 
-**Starting from zero?** Complete the [boot camp primer and its two-group assignment lab](00-understand-groups-and-access-flow.md) before Lab 1. You will learn what membership and app assignment prove, so you can recognize the difference when later labs introduce rules and provisioning.
-
-**Choose a practice path.** Start with Labs 1–6 for native groups, rules, and Bookmark App assignments. Lab 7 requires a connected directory or app for a live import. Lab 8 requires a supported provisioning connector. Lab 9 requires a working SAML or OIDC test app. If you lack a connection, use the sample records inside those labs.
-
-## Choose a lab { #manage-groups-lab-grid }
+## Lab exercises { #manage-groups-lab-grid }
 
 - [1. Identify the group and its owner](#lab-1)
 

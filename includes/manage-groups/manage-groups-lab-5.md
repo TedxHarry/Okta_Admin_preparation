@@ -4,7 +4,7 @@ Edit a disposable rule, watch membership change, and recover a user who remains 
 
 ### Set up the test users and group
 
-Use an Okta Identity Engine test org and sign in to the Admin Console as a Super Admin or Org Admin. You can start here without completing earlier labs.
+Use an Okta Identity Engine test org and sign in to the Admin Console as a Super Admin or Org Admin.
 
 1. Go to **Directory → People**. Create or reuse three **Active**, Okta-sourced test users without admin roles. On each user’s **Profile** tab, record the original Department if you are reusing the account, then edit and save the values below. Finish account activation if a user is pending.
 2. Go to **Directory → Groups → All → Add group**. Create an Okta group named `Lab-GR5-Target`. This group is the rule’s destination. Start with an empty group and leave it without app assignments or admin roles.

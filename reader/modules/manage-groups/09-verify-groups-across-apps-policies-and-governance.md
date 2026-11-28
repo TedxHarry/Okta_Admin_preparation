@@ -2,15 +2,13 @@
 
 === "Theory"
 
-    **Boot camp goal.** Investigate missing app tiles, failed sign-ins, and missing downstream roles as different incidents, using the right records and time-matched policy events.
-
-    ## Start with the idea: Why is being in a group not enough to prove access?
+    ## Why is being in a group not enough to prove access?
 
     A user's membership can grant an app assignment, make an authentication policy applicable, or be used to assign a downstream role. Those results are different layers and need different evidence.
 
     Suppose a user belongs to Support and sees the help-desk app, but sign-in fails. The membership and app assignment may both be correct while the authentication policy denies the attempt.
 
-    ### Follow the logical flow
+    ### Trace group-based access to the target
 
     1. Confirm the exact group and current user membership.
     2. Find the app assignment path under the integration.
@@ -69,8 +67,6 @@
     | Friendly name changed | Governance display configuration and the underlying group ID. |
 
     ## Mastery checkpoint
-
-    Before moving to the next lesson, work these out without looking at the worked answers:
 
     - [ ] For a missing app tile, show which exact assignment path you would inspect first.
     - [ ] For a denied sign-in, identify the attached app policy, matched rule, and System Log evidence.

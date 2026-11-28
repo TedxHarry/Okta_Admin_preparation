@@ -1,45 +1,20 @@
 # Module 2 · Manage Groups
 
-Learn Okta groups from first principles, then practice every stage of their lifecycle: creating groups, managing membership, writing rules, assigning applications, importing groups, pushing memberships, and investigating access.
+Okta groups organize users by department, team, responsibility, or shared access. Membership can determine application assignments, rule scope, and policy requirements. A group's source determines where its members are managed.
 
-[Start the boot camp primer](manage-groups/00-understand-groups-and-access-flow.md){ .md-button .md-button--primary }
+## How group-based access works
 
-[Open all nine hands-on labs](manage-groups/hands-on-labs.md){ .md-button }
+An employee can receive an application through this sequence:
 
-## How to study these lessons
+**Okta user → Group membership → Application assignment → Optional account provisioning → Sign-in policy → Application permissions**
 
-Start with a user who needs an application. Follow **user → group membership → group-based app assignment → optional provisioning → sign-in → target application permissions**. After you understand the first flow, compare what happens when the user belongs to two groups or when membership comes from AD instead of Okta.
+Each stage has separate evidence. An app assignment does not prove that an account exists in the receiving application, and a successful sign-in does not prove that the application granted the intended role.
 
-Every lab should let you predict a change and verify the exact records afterward. The [boot camp primer](manage-groups/00-understand-groups-and-access-flow.md) teaches this from first principles before the nine deeper lessons.
+Removing one group membership ends the assignment supplied by that group. Access can remain through another assigned group or a direct assignment.
 
-## What you will be able to do
+## Topics
 
-By the end of this module, you should be able to take a group-related access request and answer four questions with evidence: **Who is the user? Which group and membership path applies? What access does the group assign? What changed in the target app or sign-in policy?**
-
-A group, an application assignment, a provisioned account, and an application role are distinct things. Treat them as separate records you can inspect rather than one automatic chain of success.
-
-## Your boot camp route
-
-Work in order if you are new to Okta administration. If you already know the basics, use the lesson links as a targeted reference.
-
-| Stage | What you learn | What you prove |
-| --- | --- | --- |
-| **Start here** | [Groups and access flow](manage-groups/00-understand-groups-and-access-flow.md) | Create two test groups, assign a test app, and predict what survives when group membership changes |
-| **Know the group** | [Lesson 1](manage-groups/01-identify-the-group-and-its-owner.md) and [Lesson 2](manage-groups/02-create-a-group-and-manage-membership.md) | Find exact group ID/source, create groups, and verify member changes in the System Log |
-| **Automate membership** | [Lessons 3–5](manage-groups/03-build-and-test-a-basic-group-rule.md) | Build, preview, activate, edit, and troubleshoot basic and advanced group rules |
-| **Manage access** | [Lesson 6](manage-groups/06-assign-apps-and-resolve-group-priority.md) | Explain overlapping app assignments and investigate group priority |
-| **Connect directories and apps** | [Lesson 7](manage-groups/07-import-groups-and-trace-source-ownership.md) and [Lesson 8](manage-groups/08-push-groups-and-link-an-existing-target-group.md) | Trace authoritative imported membership and verify Group Push or Group Linking with a supported connector |
-| **Operate and diagnose** | [Lesson 9](manage-groups/09-verify-groups-across-apps-policies-and-governance.md) | Separate app assignment, provisioning, sign-in policy, and downstream authorization issues |
-
-### What you need to practice
-
-**Core labs (primer and Lessons 1–6):** A disposable Okta Identity Engine org; an administrator with group, rule, and app-assignment permissions; non-admin test users; and a safe Bookmark App. A Bookmark App is useful for proving assignment and dashboard behavior, but it does **not** prove downstream provisioning.
-
-**Integration labs (Lessons 7–9):** An appropriately configured external directory, provisioning-enabled application, or sign-in test app depending on the lab. Each lesson states its specific requirements. If your org lacks a connector or a licensed feature, use the documented observation/decision exercise and do not claim the live integration test was completed.
-
-Use test groups and users; do not change Everyone, administrator groups, production rules, or production app assignments while practicing.
-
-## Lessons
+[Groups and application access](manage-groups/00-understand-groups-and-access-flow.md)
 
 1. [Identify the group and its owner](manage-groups/01-identify-the-group-and-its-owner.md)
 2. [Create a group and manage membership](manage-groups/02-create-a-group-and-manage-membership.md)
@@ -51,16 +26,16 @@ Use test groups and users; do not change Everyone, administrator groups, product
 8. [Push groups and link an existing target group](manage-groups/08-push-groups-and-link-an-existing-target-group.md)
 9. [Verify groups across apps, policies, and governance](manage-groups/09-verify-groups-across-apps-policies-and-governance.md)
 
-Each lesson retains **Theory**, **Hands-on Lab**, **Revision**, and **Quiz** sections. Start with the theory to understand the behavior, complete the lab, check the revision points, then answer the questions without opening the solution.
+## Labs
 
-## Final project and self-assessment
+**Native group and assignment labs:** An Okta Identity Engine test org, an administrator with the relevant permissions, non-admin test users, and a disposable Bookmark App. Bookmark Apps do not provision downstream accounts.
 
-After the guided labs, complete the [Manage Groups end-to-end project](manage-groups/group-access-project.md) and the [independent joiner, mover, and access-review capstone](manage-groups/hands-on-labs.md#capstone).
+**Integration labs:** An appropriately configured directory, provisioning-enabled application, or sign-in test application, depending on the exercise. Group import and Group Push require supported integrations and permissions. Sample records are available for exercises without a live connection.
 
-Do not mark this module complete solely because you read every page. You should be able to **predict** a membership change, **configure** it safely, **verify** the outcome in the correct system, and **explain** a failed result.
+Use disposable accounts and groups. Do not modify production assignments, administrator groups, or the Everyone group.
 
-## Official reading
+[Hands-on labs](manage-groups/hands-on-labs.md) · [Group access project](manage-groups/group-access-project.md)
+
+## Official documentation
 
 [Okta · Manage groups](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-groups-main.htm) · [Okta · Group source types](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-group-types.htm) · [Okta · App assignments and Group Push](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/app-assignments-group-push.htm) · [Administrator Performance Exam Study Guide](https://certification.okta.com/page/administrator-performance-exam-study-guide)
-
-If group management is new to you, review [Module 1 · Manage Users](manage-users.md) to practice finding the exact user record first.

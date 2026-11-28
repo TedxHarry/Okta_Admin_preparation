@@ -2,15 +2,13 @@
 
 === "Theory"
 
-    **Boot camp goal.** Trace every app-assignment path for a user, then decide which group supplies app-specific values when more than one assigned group applies.
-
-    ## Start with the idea: Why can an app remain after a group is removed?
+    ## Why can an app remain after a group is removed?
 
     A person may receive an app through more than one group or through a direct assignment. When two assigned groups provide different app-specific values, the app's group priority can affect which value applies.
 
     Suppose East and West both assign a travel app, while East also supplies a specific app value. Removing the person from East may leave the app assigned through West, but the inherited value may change.
 
-    ### Follow the logical flow
+    ### Trace each app-assignment path
 
     1. List every group and individual assignment path for one user.
     2. Identify which app is assigned through each path.
@@ -88,8 +86,6 @@
     | Policy order | Read the app sign-in policy’s rules in order to determine the authentication requirement. |
 
     ## Mastery checkpoint
-
-    Before moving to the next lesson, work these out without looking at the worked answers:
 
     - [ ] A user belongs to East and West; both assign an app. Predict what happens when East membership ends.
     - [ ] Identify whether a user has an Individual or Group assignment before attempting to change ownership.

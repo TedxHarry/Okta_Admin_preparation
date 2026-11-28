@@ -2,15 +2,13 @@
 
 === "Theory"
 
-    **Boot camp goal.** Read a basic rule from its input condition to target groups, predict matches before activation, and verify that a user whose attribute changes enters or leaves the expected group.
-
-    ## Start with the idea: Why use a rule instead of adding every member manually?
+    ## Why use a rule instead of adding every member manually?
 
     A basic group rule can read an attribute or existing membership and automatically manage membership in one or more target groups. The condition decides who qualifies; the target selection decides where qualified users go.
 
     Suppose an employee's Department becomes Finance. A configured, active rule can add the employee to a Finance target group. The rule does not give them an app unless that target group has an app assignment.
 
-    ### Follow the logical flow
+    ### From rule condition to group membership
 
     1. Read the source value on each test user's Okta profile.
     2. Create a disposable target group and a basic IF condition.
@@ -18,7 +16,7 @@
     4. Save and activate the rule after checking the expected population.
     5. Verify memberships, then change a test value and inspect the result.
 
-    A Finance analyst joins the company. Today someone adds them to the right group by hand. Next month the analyst moves to Operations. Who remembers to remove that membership? A **group rule** makes the membership follow a condition you can test. In this lesson, the rule reads **Department** from the Okta user profile and adds qualifying users to a test group.
+    A Finance analyst joins the company. Today someone adds them to the right group by hand. Next month the analyst moves to Operations. Who remembers to remove that membership? A **group rule** makes the membership follow a condition you can test. A rule can read **Department** from the Okta user profile and add qualifying users to a target group.
 
     ## Read the rule from left to right
 
@@ -88,8 +86,6 @@
     **Exam focus.** Create a basic group rule, use test users to prove its condition, and verify target membership. The custom app integration use case builds on this skill by asking you to use Okta Expression Language and assign a group to an app. [Okta Administrator Performance Exam Study Guide](https://certification.okta.com/page/administrator-performance-exam-study-guide)
 
     ## Mastery checkpoint
-
-    Before moving to the next lesson, work these out without looking at the worked answers:
 
     - [ ] Write down who should match a Department rule, including one user who must not match.
     - [ ] Preview both users, activate the disposable rule, and compare real membership with your prediction.
