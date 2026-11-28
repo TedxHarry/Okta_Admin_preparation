@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How do you know what changed and when?
+
+    The System Log records operations and decisions Okta observed. It is historical evidence. The People, Groups, and Applications pages show the current configuration. A successful event from yesterday does not prove access remains today.
+
+    Imagine a user previously had a bookmark but now reports a missing tile. A historical assignment event may be true even though another event removed that assignment later. Reconstruct the sequence using event time, actor, targets, and outcome.
+
+    ### Follow the logical flow
+
+    1. Identify the exact user, app, and time of the reported issue.
+    2. Inspect current membership and app assignment first.
+    3. Search **Reports → System Log** for the matching time range and operation.
+    4. Compare the event's actor, targets, and outcome with the current records.
+    5. Make a controlled test change and find the new event that confirms it.
+
+    **Before the lab:** Predict what the next screen should show. Then use the lab to check your prediction against the real Okta record.
+
     ## Read the System Log as evidence
 
     The **System Log** records events Okta observed in your org. An **event** describes one operation or decision, such as adding a user to a group or evaluating an authentication attempt. Open **Reports → System Log** in the Admin Console. Use the time range and time zone to narrow the search, then expand a matching row to see its details.
@@ -106,3 +122,10 @@
         1. Change the first user's Department back to `Lab-Finance`.
         2. Confirm the user appears in the group's **People** view and is assigned to the bookmark. Refresh the user's dashboard and check that the tile returns.
         3. Search the same time window for `group.user_membership.add` and `application.user_membership.add` with the `eventType eq` syntax. Compare any matching target and outcome with your earlier observations. Leave the restored configuration in place for the capstone.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain historical event versus current state.
+    - [ ] Find actor, target, outcome, and event type for a membership change.
+    - [ ] Show why a log event without the exact user and time is weak evidence.
+

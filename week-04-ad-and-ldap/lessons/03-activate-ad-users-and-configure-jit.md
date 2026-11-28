@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How can a user appear before or during their first sign-in?
+
+    Import can create an Okta account before the employee signs in. Just-in-Time (JIT) provisioning takes a different path: in a supported, correctly configured flow, an eligible AD user can be created when they first authenticate successfully.
+
+    Imagine two new employees. One has already been imported and confirmed, but remains staged. Another has never been imported and qualifies for JIT. Their first sign-in can follow different paths, so do not assume JIT will activate every staged account.
+
+    ### Follow the logical flow
+
+    1. Identify whether the user already has a confirmed imported Okta account.
+    2. Review the integration's import, JIT, and activation settings.
+    3. If using import, confirm the new record and activate it by the configured method.
+    4. If using JIT, test an eligible first delegated sign-in and verify creation.
+    5. Confirm account status, linked AD identity, and resulting app access separately.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     ## Choose when users enter Okta
 
     **Activation** is the account lifecycle step that lets a user proceed with sign-in or enrollment, subject to the org's policies. **Just-In-Time provisioning (JIT)** creates the Okta user when an eligible AD user first authenticates. Import can create the linked user ahead of time. Each path has its own triggers and activation settings.
@@ -49,6 +65,12 @@
     | Import and confirm | Review the resulting user and activate separately if staged. |
     | JIT | Eligible user plus directory authentication, scope, and a first sign-in. |
     | JIT refresh | Existing sourced profile can refresh at sign-in or when viewed by an admin. |
+
+    ### Lesson completion checklist
+
+    - [ ] Distinguish import-driven creation from JIT creation.
+    - [ ] Explain why a confirmed staged account is not the same as an eligible new JIT user.
+    - [ ] Verify the first sign-in outcome rather than assuming authentication completed.
 
 === "Quiz"
 

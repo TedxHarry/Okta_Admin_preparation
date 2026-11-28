@@ -6,6 +6,16 @@ Learn how Okta decides whether a sign-in context is familiar, how an app policy 
 
 Open each lesson's **Theory** tab first. Use **Quiz** to test your understanding. Then complete the guided **Hands-on Lab** tabs in order and attempt the independent practice cases.
 
+## Start with one sign-in
+
+An employee signs in from an unfamiliar browser. Okta can evaluate the new context, but the applicable app authentication policy determines whether the attempt requires another authenticator.
+
+**Follow the logic:** User starts a sign-in → group and application policy are identified → the policy checks rule order and behavior condition → Okta challenges, allows, or denies according to that rule → the System Log records the relevant result.
+
+**What to prove:** Which app policy and rule matched, what the behavior result was, what authenticator was required, and whether the sign-in succeeded. A visible challenge alone does not identify the behavior that caused it.
+
+Work from [Lesson 1](../week-05-behavior-detection/lessons/01-understand-behavior-detection.md) through the comparison tests and evidence review.
+
 ## Lessons
 
 1. [Understand Behavior Detection and enroll Okta Verify](../week-05-behavior-detection/lessons/01-understand-behavior-detection.md)

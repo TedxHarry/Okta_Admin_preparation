@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How does Okta know where a cost-center value should go?
+
+    Each application integration can have its own app user profile. A profile mapping connects a source field to a destination field. The same saved mapping can produce different results for different users because their source values differ.
+
+    Suppose Finance has `FIN-0042` and Operations has `OPS-0105`. A correctly configured mapping reads each user's value and writes the appropriate app profile field. The mapping definition is shared, not the actual result.
+
+    ### Follow the logical flow
+
+    1. Open the Okta user profile and read the two source values.
+    2. Open the app profile schema and identify the receiving field.
+    3. Select the correct **Okta User to App** mapping direction.
+    4. Preview the mapping for each user and save it.
+    5. Inspect the app user profile; verify a separate provisioning write only if supported.
+
+    **Before the lab:** Write down the result you expect for each test user. The lab will show whether the configuration produced that result.
+
     In Lesson 1 you gave two Okta users a field called **Lab Cost Center**. Open either user and you can read their code. Now open **Directory → Profile Editor** and look at the profile for an application. That profile has its own fields. How does Okta know which one should receive the code?
 
     A **profile mapping** answers that question for one integration. You choose a destination field and tell Okta how to calculate its value. You configure the mapping once. Okta reads the source value separately for each user. That is why one mapping can produce `FIN-0042` for one person and `OPS-0105` for another.
@@ -60,3 +76,10 @@
         **3. Try a transformation.** Change just that row to `"CC-" + user.labCostCenter` and preview the first user again. Look for `CC-FIN-0042`. Restore `user.labCostCenter`, preview again, then select **Save Mappings** and **Apply updates now** if prompted. The saved mapping should yield the original code.
 
         **4. Inspect an assignment.** Go to **Applications and Resources → Applications → LAB-Profile-Mappings → Assignments**. Select **Assign → Assign to People**, find the first test user, and select **Assign**. Review the proposed profile values, complete **Save and Go Back**, then select **Done**. On the assignment row, open the edit control and find **Cost Center Code**. Expect `FIN-0042`. Close the form. If the user was already assigned, inspect their existing assignment directly. If Preview was correct but this value differs, confirm the app instance, the assigned username, and that you saved and applied the direct mapping. Keep the practice integration for SAML and attribute mappings.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain a mapping row as source, operation, and destination.
+    - [ ] Predict different outputs for two users sharing one mapping.
+    - [ ] Distinguish a successful mapping preview from a target account update.
+

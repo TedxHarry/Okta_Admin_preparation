@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start with the idea: Why does Okta need matching during an import?
+
+    An import brings account information from somewhere else into Okta. The source record might represent a person who already has an Okta account. Matching helps Okta connect those records without automatically creating a duplicate.
+
+    Suppose an HR system has a record for an employee already using Okta. The import must decide whether that record matches the existing person. Creating, matching, confirming, activating, and mapping attributes are separate decisions.
+
+    ### Follow the logical flow
+
+    1. Identify the trigger: a CSV upload, a connected directory or app import, or a supported Just-in-Time (JIT) sign-in.
+    2. Read the incoming identifiers and determine whether Okta finds an existing account.
+    3. Review the proposed **match or new-user** result and confirm it as required.
+    4. Check the resulting link and account status; activation may need another action.
+    5. Inspect the imported fields in the Okta profile and test the downstream consequence.
+
+    **What to remember:** You must be able to predict the next outcome and point to the screen or event that proves it. The sections below explain the settings and exceptions in more detail.
+
     In Lesson 2, you saw how an administrator creates one account with **Add Person**. Now suppose the user information already exists in a file, a connected directory, or an app. Before you bring it into Okta, ask two questions. **What should start the process?** And **if this person already has an Okta account, how will Okta recognize the right one?** Those decisions affect whether you get a new account, a link to an existing account, or a result that needs review. [Okta · Import users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-import-users-main.htm)
 
     ## Choose what starts the process
@@ -95,6 +111,12 @@
     **When an import stalls.** Use **Reports → Import Monitoring** and the connector's import results. If a safeguard stops the run, compare source scope and proposed removals before resuming or cancelling. A full import reads the configured population. An incremental import reads changes when the connector supports it.
 
     **Exam focus.** Explain how import and JIT differ for AD. Verify the required settings and compare the final record in **People**. A People CSV exercise provides practice with file import. Live JIT requires a configured identity source.
+
+    ### Lesson completion checklist
+
+    - [ ] Distinguish a source account from its linked Okta account.
+    - [ ] Explain when an import links a record and when it can create a new one.
+    - [ ] Identify where to verify matching, confirmation, and activation separately.
 
 === "Quiz"
 

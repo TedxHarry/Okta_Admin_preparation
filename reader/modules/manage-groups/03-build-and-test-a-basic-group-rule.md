@@ -4,6 +4,20 @@
 
     **Boot camp goal.** Read a basic rule from its input condition to target groups, predict matches before activation, and verify that a user whose attribute changes enters or leaves the expected group.
 
+    ## Start with the idea: Why use a rule instead of adding every member manually?
+
+    A basic group rule can read an attribute or existing membership and automatically manage membership in one or more target groups. The condition decides who qualifies; the target selection decides where qualified users go.
+
+    Suppose an employee's Department becomes Finance. A configured, active rule can add the employee to a Finance target group. The rule does not give them an app unless that target group has an app assignment.
+
+    ### Follow the logical flow
+
+    1. Read the source value on each test user's Okta profile.
+    2. Create a disposable target group and a basic IF condition.
+    3. Preview a matching and nonmatching user.
+    4. Save and activate the rule after checking the expected population.
+    5. Verify memberships, then change a test value and inspect the result.
+
     A Finance analyst joins the company. Today someone adds them to the right group by hand. Next month the analyst moves to Operations. Who remembers to remove that membership? A **group rule** makes the membership follow a condition you can test. In this lesson, the rule reads **Department** from the Okta user profile and adds qualifying users to a test group.
 
     ## Read the rule from left to right

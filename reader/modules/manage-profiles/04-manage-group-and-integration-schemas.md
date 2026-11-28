@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why can a field exist in Okta but not in the application?
+
+    Different record types have different schemas. Creating a field in an Okta group profile does not create a field in Active Directory or an external app, and adding group metadata does not change the group's member list.
+
+    Imagine you need a `Support Queue` label on a group. That belongs on a group profile. A department code on an account in a connected app belongs to a supported app user schema. The destination determines which definition to edit.
+
+    ### Follow the logical flow
+
+    1. Identify the record that should hold the field: group, user, app, directory, or identity provider.
+    2. Open its profile definition and check whether the field already exists.
+    3. Add or discover the field in the schema that actually owns it.
+    4. Populate an individual record or configure a mapping separately.
+    5. Confirm the field and its value in the appropriate profile; verify downstream writes only if supported.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     The Okta group schema defines fields stored on an Okta group. An integration schema describes fields available through an app, directory, or identity provider. Identify the destination record and the system that owns its schema before adding a field.
 
     ### Choose the schema to change
@@ -48,6 +64,12 @@
 === "Revision"
 
     Read the field definition in the correct schema first. Check the stored value on the group or app user, then identify mappings, assignments, or claims that depend on it.
+
+    ### Lesson completion checklist
+
+    - [ ] Separate group attributes from group membership.
+    - [ ] Choose the right schema for a new field.
+    - [ ] Explain why schema availability does not prove that a value reached a downstream app.
 
 === "Quiz"
 

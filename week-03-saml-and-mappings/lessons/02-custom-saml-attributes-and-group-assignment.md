@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How does an app receive more than a username?
+
+    A SAML response can carry extra attributes such as a cost center or group information. The underlying values come from a user profile or supported app profile context; the SAML attribute statement gives them names the receiving app expects.
+
+    Suppose an expense app expects `cost_center`, but Okta sends a field with a different name. The employee may sign in successfully yet the app will not recognize the business value. Check the stored source, mapping, assertion, and receiver in order.
+
+    ### Follow the logical flow
+
+    1. Store the cost-center value on the intended test user's Okta profile.
+    2. If the integration uses an app user field, verify the outbound mapping.
+    3. Configure the SAML attribute name and expression for the editor in use.
+    4. Make a fresh sign-in and inspect the actual assertion.
+    5. Confirm how the receiving service uses the claim; test group-based assignment separately.
+
+    **Before the lab:** Predict the result at both ends of the exchange. Then verify what Okta sent and what the receiving application accepted.
+
     [Lesson 1](01-saml-sign-in.md) showed how the service provider checks a SAML response and matches the user. This lesson adds a question the app may ask after it identifies the user. Which cost-center code did Okta send? To answer, follow the data from Universal Directory to the named attribute in the assertion. Follow app eligibility through the group and the app assignment.
 
     ## Follow one cost-center value
@@ -76,3 +92,10 @@
         **2. Test loss of eligibility.** Change the user's Department to `Lab-SAML-Control`. After rule processing, verify that the user leaves the group and loses the app assignment. Test a **new** sign-in in a clean session. An existing session maintained by the SP may have its own lifetime. Restore the original department values and the first user's initial cost-center code after observing both results.
 
         **3. Practice independently.** In a separate lab run, add a second optional text attribute and choose a new statement name the test SP can display. Use a narrow rule and two test users. Show the matching user, the saved outbound mapping, the assertion value, and the app-side result. Explain the first place you would look if the user lost the assignment, the assertion omitted the value, or the app failed to display a value present in the response.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain why receiving the right value under the wrong name can fail.
+    - [ ] Separate group app assignment from group claims in a SAML assertion.
+    - [ ] Verify the actual assertion rather than relying only on a preview.
+

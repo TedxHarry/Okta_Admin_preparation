@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start with the idea: Who decides the Department value displayed in Okta?
+
+    A profile value can be entered directly in Okta or supplied by a connected system such as HR or Active Directory. **Matching** identifies the person's linked source record, **sourcing** selects which system is trusted, and **mapping** determines where that system's field is stored.
+
+    An employee moves to Finance, but Okta still displays Sales. Editing the visible value without checking its source could be temporary or ineffective. First find where the expected value stopped on its way to Okta.
+
+    ### Follow the logical flow
+
+    1. Find the employee's record and read the stored Department value.
+    2. Identify the linked source account and its current Department.
+    3. Check profile-source priority and any attribute-level source choice.
+    4. Inspect the inbound mapping that places the source field into the Okta user profile.
+    5. Confirm the updated value appears before expecting group rules or downstream app changes.
+
+    **What to remember:** You must be able to predict the next outcome and point to the screen or event that proves it. The sections below explain the settings and exceptions in more detail.
+
     Open a user in **Directory → People → Profile** and find **Department**. That screen tells you the value Okta has right now. To explain why it has that value, work backward. **Which system is allowed to supply Department? Which field does Okta read there? Has the update reached this account yet?** Those are three different checks.
 
     ## A link tells Okta which account belongs to the person
@@ -86,6 +102,12 @@
     **When a field is blank.** Check schema → source priority → inbound mapping → source value → last update. An unmapped field from the primary source can be null even if another source has data. A text field explicitly saved empty can contain an empty string instead.
 
     **Exam focus.** Be able to predict what happens with two linked sources, change a test field's source or mapping, and verify the result. For write-back, trace the outbound mapping and confirm the receiving system changed.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain the different jobs of matching, sourcing, and mapping.
+    - [ ] Trace one attribute from its source through the inbound mapping.
+    - [ ] Determine where to fix a stale value without changing an unrelated user.
 
 === "Quiz"
 

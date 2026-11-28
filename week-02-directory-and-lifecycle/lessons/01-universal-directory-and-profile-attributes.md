@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why do you need a field before you can store its value?
+
+    Universal Directory stores the profile information Okta uses for mappings, group rules, and application assignments. A schema defines which fields are available. A user profile stores the values for one person.
+
+    Suppose Finance and Operations need different cost-center codes. Creating the custom field makes room for those values, but it does not fill the field for either employee. You still need to save each value or configure a source.
+
+    ### Follow the logical flow
+
+    1. Open the default Okta user schema in **Directory → Profile Editor**.
+    2. Check whether an appropriate cost-center attribute exists.
+    3. Create a disposable custom field using the intended type and variable name.
+    4. Set distinct values on two test users.
+    5. Verify the schema definition and each user's saved value separately.
+
+    **Before the lab:** Write down the result you expect for each test user. The lab will show whether the configuration produced that result.
+
     ## The directory, the profile, and the schema
 
     **Universal Directory (UD)** is where Okta keeps the user information it uses for tasks such as evaluating group rules and mapping data to apps. You worked with an individual record in **Directory → People** in Foundations. In this module, you will also use **Directory → Profile Editor** to manage the fields available on profiles.
@@ -73,3 +89,10 @@
     1. Return to **Profile Editor** and verify both the variable name and the string type. Return to **People** to verify the value stored on each account.
     2. If the field is missing on a test user's record, check their user type and confirm that you edited the Okta profile definition for that type. If the field appears blank, verify that the edit was saved for the intended user.
     3. Keep the field and both values for the mapping exercise.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain schema, attribute, and value.
+    - [ ] Describe why adding an attribute does not populate every user.
+    - [ ] Find both the definition and the individual value in Okta.
+

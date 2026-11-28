@@ -6,6 +6,16 @@ Connect a Windows AD domain to Okta. Follow a user from directory import or firs
 
 Start with the **Theory** tab in each lesson. Use **Quiz** to test your decisions before opening the hands-on instructions. [Exam objectives and official reading](active-directory/source-and-lab-plan.md)
 
+## Start with the problem
+
+Your organization already has user accounts and groups in a Windows domain. Okta must read those records, match them to the correct people, and, when configured, use AD to validate passwords or accept changes written back to the directory.
+
+**Follow the logic:** AD object → Okta AD agent → import scope → match or create the Okta account → activate and map the correct fields → delegated sign-in or app assignment → supported outbound writes.
+
+**What to prove:** An online agent is only a connectivity signal. Verify the imported record, its link and status, the actual password or app operation, and the final directory or target account separately.
+
+[Lesson 1](../week-04-ad-and-ldap/lessons/01-connect-active-directory.md) establishes the connection. The later labs explain each decision and how to find the first broken stage.
+
 ## Lessons
 
 1. [Connect Active Directory to Okta](../week-04-ad-and-ldap/lessons/01-connect-active-directory.md)

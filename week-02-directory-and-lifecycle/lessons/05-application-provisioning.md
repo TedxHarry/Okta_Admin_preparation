@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why can an app appear on the dashboard while no account exists in it?
+
+    An Okta app assignment controls who is assigned the integration. Provisioning is a separate operation that can create, update, or deactivate an account in the receiving application. A Bookmark App demonstrates assignment without a receiving account.
+
+    Suppose a test user sees a CRM tile but the CRM account was never created. The administrator must examine whether the integration supports provisioning, whether it is enabled, and whether the outbound operation succeeded.
+
+    ### Follow the logical flow
+
+    1. Identify the user's app assignment and the actual target integration.
+    2. Check supported provisioning capabilities and credentials.
+    3. Map required user fields and enable the needed outbound operations.
+    4. Assign a disposable user and inspect the provisioning result.
+    5. Confirm the receiving account and repeat with a safe update.
+
+    **Before the lab:** Write down the result you expect for each test user. The lab will show whether the configuration produced that result.
+
     In Foundations, assigning the bookmark gave a user a tile in Okta. This lesson follows an assignment further. When a connected application keeps its own user directory, Okta can ask it to create, update, or deactivate an account. That work is **provisioning**.
 
     ## Follow the assignment into the application
@@ -69,3 +85,10 @@
         **4. Review the evidence.** Compare the Okta assignment, provisioning task or event, and target record at each stage. If the target remains active after removal, review **Deactivate Users** and the connector's response before repeating the operation. Restore the disposable user's original first name in Okta. Keep the test integration available for later group provisioning practice.
 
     If you have only the Integrator org today, use the [Universal Directory and lifecycle mapping lab](02-profile-mappings.md) to inspect a proposed outbound value and identify the app-side evidence you would check next. Actual account creation, updates, and deactivation in this lesson require a receiving service.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain app assignment versus downstream provisioning.
+    - [ ] Identify what the target service must support for SCIM-based provisioning.
+    - [ ] Find evidence in both Okta and the receiving application.
+

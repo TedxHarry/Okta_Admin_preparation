@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why does choosing an attribute type matter?
+
+    An attribute is a named field. Its type and restrictions determine which values Okta can accept. A cost-center code that starts with zero should be stored differently from a number you intend to calculate with.
+
+    Suppose an employee identifier is `000123`. If you treat it like a numerical quantity, the leading zeros may disappear. Choosing the correct type before creating the attribute avoids that problem for every user who will share the schema.
+
+    ### Follow the logical flow
+
+    1. Write down the real meaning of the data and an example valid value.
+    2. Check whether a built-in field already represents it.
+    3. Choose a name, variable name, type, and only the constraints the business needs.
+    4. Test a valid value and an invalid value in a disposable profile.
+    5. Verify the saved result and any mappings or rules that depend on the field.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     Attribute settings define which values a profile accepts. Choose the data type, allowed values, and uniqueness requirements based on how the field will be used. Review existing data before restricting an attribute already in use.
 
     ### Choose the field and its type
@@ -64,6 +80,12 @@
     | Make an existing field unique | Resolve duplicates and verify the validation status. |
     | Import an Okta-sourced record with a missing name | Verify that the corresponding name is optional. |
     | Diagnose a blank string in search | Distinguish an empty string from null. |
+
+    ### Lesson completion checklist
+
+    - [ ] Choose string versus number for an identifier and explain why.
+    - [ ] Distinguish display label from expression variable name.
+    - [ ] Explain what must be checked before making an existing field unique or required.
 
 === "Quiz"
 

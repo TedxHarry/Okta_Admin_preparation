@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start with the idea: Why can removing one group fail to remove an application?
+
+    An application can be assigned directly to a user or through one or more groups. A user's effective application assignment can survive when one group is removed because another assignment path still exists.
+
+    Imagine an employee belongs to **Finance** and **Approvers**. Both groups assign the expense application. Removing Finance ends one route, but Approvers still assigns the app. The administrator must locate every route before promising that access is gone.
+
+    ### Follow the logical flow
+
+    1. Identify the exact application integration and the user account.
+    2. Read **Assignments → Groups** to find which groups grant the application.
+    3. Check **Assignments → People** and the user's group memberships for individual and overlapping grants.
+    4. Change the approved group membership or assignment, not an unrelated grant.
+    5. Verify the resulting assignment, dashboard visibility, and target account separately if provisioning is enabled.
+
+    **What to remember:** You must be able to predict the next outcome and point to the screen or event that proves it. The sections below explain the settings and exceptions in more detail.
+
     A user can sign in to Okta, but the app they need is missing. Or they moved teams and can still open an app they no longer need. Start with the exact user and app integration. An **app integration** is Okta's configuration for a particular app. An **app assignment** makes that integration available to a user. To fix either ticket, first find the path that grants the assignment.
 
     ## Give access at the right scope
@@ -60,6 +76,12 @@
     **Worked example.** B receives the bookmark from Readers and Reviewers. Removing B from Readers leaves the Reviewers path. Removing that last path removes the grant if there is no direct assignment. An assigned group can remain on the app even when B is no longer a member.
 
     **Exam focus.** Practice assigning a group and verifying the result. The bookmark proves assignment and tile launch. The [custom SAML lab](../../week-03-saml-and-mappings/lessons/02-custom-saml-attributes-and-group-assignment.md) verifies mapped data at the receiving application.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain direct and group assignment in your own words.
+    - [ ] Predict what happens when one of two assigned groups is removed.
+    - [ ] Show why an app tile, a provisioned account, and in-app permission need separate checks.
 
 === "Quiz"
 

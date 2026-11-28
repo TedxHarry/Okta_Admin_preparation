@@ -72,6 +72,7 @@ extra_javascript:
   - assets/javascripts/lesson-quiz.js
 nav:
   - Course outline: index.md
+  - How to study the boot camp: learning-method.md
   - Exam coverage: exam/coverage.md
   - Module 1 · Manage Users:
       - Overview: modules/manage-users.md

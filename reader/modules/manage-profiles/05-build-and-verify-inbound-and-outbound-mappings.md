@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How does a field move from a source to a receiving app?
+
+    Mappings connect a source field to a destination field. An inbound mapping can populate the Okta user profile from a connected source; an outbound mapping can populate an app user profile. Sending that final value to the external account is a separate provisioning operation.
+
+    Suppose HR changes Department to Finance. A correct outbound app mapping cannot compensate for a stale value in the Okta user profile. First check where the inbound value stopped.
+
+    ### Follow the logical flow
+
+    1. Read the source record and verify the identity link.
+    2. Inspect **App to Okta User** mapping and the stored Okta attribute.
+    3. Inspect **Okta User to App** mapping and its preview for the same user.
+    4. Confirm the app user profile holds the expected output.
+    5. If provisioning is enabled, verify the connector operation and receiving app value separately.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     Inbound and outbound mappings control different writes. The inbound mapping populates a field on the Okta user profile. The outbound mapping can populate a field on an app user profile for a separate downstream provisioning operation.
 
     ### Choose the mapping direction
@@ -55,6 +71,12 @@
 === "Revision"
 
     Use App to Okta User when the source supplies an Okta profile value. Use Okta User to App for the app user profile. Compare Preview with the persisted value and check receiving records when provisioning applies.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain both mapping directions using one field.
+    - [ ] Describe what a mapping preview proves and what it does not.
+    - [ ] Find the first incorrect value rather than changing every layer.
 
 === "Quiz"
 

@@ -4,6 +4,12 @@ Learn what Okta does, how its pieces work together, and where to verify the resu
 
 [Start Module 1 · Manage Users](modules/manage-users.md){ .md-button .md-button--primary }
 
+## How this boot camp teaches
+
+Start with a plain explanation of what a feature is and why an administrator needs it. Then follow a real example step by step, predict what should happen, configure a test case, and verify the result in Okta.
+
+[Read the learning method](learning-method.md){ .md-button }
+
 ## Module 1 · Manage Users
 
 Start with [Manage Users](modules/manage-users.md) to find the lessons and labs for creating, activating, updating, and restoring user accounts.

@@ -4,6 +4,20 @@
 
     **Boot camp goal.** Create a clearly named native group, make a controlled membership change, and verify the audit trail without changing another group's access. **Evidence:** group profile, user/group views, and matching System Log event.
 
+    ## Start with the idea: How is creating a group different from granting access?
+
+    Creating a group gives Okta a named collection of users. Adding a member changes that collection. An application or policy assignment is another configuration that decides what group membership does.
+
+    Suppose an admin creates a Support group and adds two users. Neither user receives an app merely because the group now exists. Assign a disposable app separately, then compare both users' assignments.
+
+    ### Follow the logical flow
+
+    1. Create a native group with an informative name and description.
+    2. Add two test users and verify the People list.
+    3. Check whether the group has any app assignments before making changes.
+    4. Remove one test user and confirm the other remains.
+    5. Read the membership event and verify the intended user's app assignment path, if any.
+
     A new Finance analyst needs access for a project. Before anyone assigns an app, you need a group with a clear purpose and an accurate member list. In [Lesson 1](01-identify-the-group-and-its-owner.md), you learned to identify the group and its source. Now you will create two Okta groups and show exactly what changes when you remove one membership.
 
     ## Create a group with a purpose you can explain

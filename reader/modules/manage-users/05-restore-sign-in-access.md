@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start with the idea: How do you choose the right recovery action?
+
+    "I cannot sign in" is a symptom, not a diagnosis. A locked account, forgotten password, expired password, and lost authenticator enrollment each needs a different response. Some users can sign in to Okta but still cannot open a particular app.
+
+    Suppose an employee knows their password but the account is **Locked out**. Resetting the password may be unnecessary. If another employee lost Okta Verify, unlocking the account does not restore their missing enrollment.
+
+    ### Follow the logical flow
+
+    1. Find the exact user and read the current status.
+    2. Ask where the most recent attempt stopped and inspect the relevant sign-in event.
+    3. Choose the smallest supported action: unlock, password recovery, authenticator reset, or account restoration.
+    4. Check whether a connected directory owns the password or account lock.
+    5. Have the user retry the affected operation and verify the new result.
+
+    **What to remember:** You must be able to predict the next outcome and point to the screen or event that proves it. The sections below explain the settings and exceptions in more detail.
+
     When someone says “I can’t sign in,” open **Directory → People** and find the exact account. Then find out where they stopped. Were they blocked before entering a password? Did they get asked to change it? Did they get past the password and stop at Okta Verify? Those details help you choose the smallest action that solves the problem. [Okta · User account status](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-end-user-states.htm)
 
     ## Decide what needs to change
@@ -89,6 +105,12 @@
     - In the second result, expand the event for the test user and inspect **debugContext → debugData → factor** or **factorType** where present. Narrow the time range and compare the failed attempt, the admin action, and the retest.
 
     **Exam focus.** Demonstrate the fix with a fresh sign-in and factor evidence when the policy prompts for one. A password reset can succeed while a separate sign-in factor or policy still blocks access. [Okta · Locate factor information](https://support.okta.com/help/s/article/how-to-locate-factor-information-in-okta-system-log)
+
+    ### Lesson completion checklist
+
+    - [ ] Distinguish lockout, password recovery, and authenticator enrollment issues.
+    - [ ] Identify where AD or LDAP delegated authentication changes the recovery path.
+    - [ ] Show how a successful follow-up sign-in proves the chosen fix worked.
 
 === "Quiz"
 

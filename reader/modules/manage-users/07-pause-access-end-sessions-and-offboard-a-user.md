@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start with the idea: Should you end a session, suspend the account, or deactivate it?
+
+    These actions solve different problems. **Clear User Sessions** ends an Okta session, **Suspend** blocks new sign-ins while preserving app assignments, and **Deactivate** begins removing the person's Okta app assignments. Connected applications can maintain separate accounts or sessions.
+
+    An employee leaves a workstation unattended, another takes temporary leave, and another leaves the company permanently. Treating every case as deactivation could remove access that only needed a short pause.
+
+    ### Follow the logical flow
+
+    1. Define the required outcome: end the current session, prevent sign-in temporarily, or offboard permanently.
+    2. Inspect the account status, current app assignments, and any connected-app dependencies.
+    3. Choose the approved action and record when it happened.
+    4. Verify Okta status and a fresh sign-in attempt; confirm assignment changes separately.
+    5. Check receiving application accounts, tokens, or sessions when the incident requires access to end outside Okta.
+
+    **What to remember:** You must be able to predict the next outcome and point to the screen or event that proves it. The sections below explain the settings and exceptions in more detail.
+
     A user leaves a browser signed in on a shared computer. Another starts a leave of absence. A third has left the company. All three cases can start in **Directory → People**, but each calls for a different result. Decide whether to end a session, block the next sign-in temporarily, or remove the assignments that give the user access.
 
     ## Choose the action by what must change
@@ -63,6 +79,12 @@
     **Console paths.** Open **Directory → People → user → More Actions** to clear sessions or suspend. For the documented deactivation flow, use **People → More Actions → Deactivate**, select the intended account, and wait for processing.
 
     **Exam focus.** Prove the result in four places when relevant: account status, a fresh sign-in, app assignments, and the System Log. For a connected app, also verify its account and session there. Downstream deprovisioning and Universal Logout depend on integration support and configuration.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain how sessions differ from app assignments.
+    - [ ] Predict the result of suspend versus deactivate before clicking either action.
+    - [ ] Demonstrate that Okta-side success does not automatically prove every third-party session ended.
 
 === "Quiz"
 

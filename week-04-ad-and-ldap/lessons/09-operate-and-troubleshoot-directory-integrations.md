@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How do you locate a broken directory integration?
+
+    A directory integration is a chain of independent operations: service startup, registration, directory connectivity, data retrieval, matching, lifecycle decisions, credential validation, policy evaluation, and optional write-back. A single error message does not identify every step.
+
+    Suppose the agent shows healthy, but a newly created AD user is missing in Okta. The agent's online status only proves part of the connection. Check scope, source visibility, import results, and matching before reinstalling anything.
+
+    ### Follow the logical flow
+
+    1. Record the affected identity, time, directory instance, and operation.
+    2. Find the first stage whose evidence does not match the expected result.
+    3. Inspect the agent service, network, import, account link, or write response at that stage.
+    4. Change only the relevant setting or repair the failed dependency.
+    5. Repeat the same operation and verify both the immediate result and later downstream stages.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     ## Identify the first failing operation
 
     Identity data can cross several boundaries in one transaction. Identify whether the failure happened during registration, directory discovery, import, matching, lifecycle processing, credential validation, policy evaluation, or a write to a target record. Start with the identity, time, directory instance, and operation. Compare the observed result with the expected result before changing configuration.
@@ -53,6 +69,12 @@
     | Agent inventory | Track host, integration, runtime identity and version. |
     | Logs | Compare host-side and Okta-side evidence for the same operation. |
     | Maintenance | Verify a fresh sign-in and a scoped import before proceeding to the next host. |
+
+    ### Lesson completion checklist
+
+    - [ ] Map the path from an agent to a completed user import or sign-in.
+    - [ ] Choose evidence that distinguishes connectivity, scope, matching, and policy failures.
+    - [ ] Describe a safe fix and verification sequence without guessing the cause.
 
 === "Quiz"
 

@@ -4,6 +4,20 @@
 
     **Boot camp goal.** Identify a group by ID and source, trace who controls its membership, and connect a membership record to a specific application grant. **Evidence:** the exact group record, user membership, and app assignment.
 
+    ## Start with the idea: Why is the group name not enough?
+
+    Two groups can have the same display name while coming from different sources and controlling different assignments. The group ID identifies the exact record; the source and membership method help you decide where a change belongs.
+
+    Suppose an Okta-native Finance group and an AD-imported Finance group both exist. If an app is assigned to the AD group, adding a user to the native group will not satisfy that assignment.
+
+    ### Follow the logical flow
+
+    1. Search for the group and open the exact record.
+    2. Record its unique ID, source, and current members.
+    3. Find whether the app references that same group.
+    4. Determine who controls that membership: Okta, a rule, or an external source.
+    5. Make or request the change at the authoritative system and verify the exact membership and app grant.
+
     A manager asks you to add Jordan to `Finance Access`. Search in **Directory → Groups** and you might find a group created in Okta and a similarly named group imported from Active Directory. Before changing membership, answer three questions. **Which group did the manager mean? Which system controls its membership? What does that group grant?**
 
     If you are still learning what membership, app assignment, provisioning, and downstream permissions mean, complete the [boot camp primer](00-understand-groups-and-access-flow.md) first. It includes a two-user exercise that lets you prove each difference.

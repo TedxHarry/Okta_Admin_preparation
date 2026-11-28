@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why can an application trust a sign-in done in Okta?
+
+    Security Assertion Markup Language (SAML) lets Okta send a signed statement about an authenticated user to a receiving application. Okta is the identity provider (IdP). The application is the service provider (SP). The SP still decides whether the message is valid and which local user it represents.
+
+    Imagine an employee clicks an app tile. The app may trust Okta's SAML response instead of asking for a separate app password. A correct Okta login does not guarantee success if the SP rejects the issuer, audience, signature, or user identifier.
+
+    ### Follow the logical flow
+
+    1. Identify the user, assigned app integration, Okta IdP, and receiving SP.
+    2. Start an IdP-initiated or SP-initiated sign-in according to the integration.
+    3. Let Okta authenticate the user and produce the configured SAML response.
+    4. Inspect the browser-delivered response and the SP's validation result.
+    5. Verify that the SP opened the intended account and session.
+
+    **Before the lab:** Predict the result at both ends of the exchange. Then verify what Okta sent and what the receiving application accepted.
+
     When a user signs in to a SAML application through Okta, two systems take part. Okta verifies the user's identity and sends a message to the application. The application checks that message, identifies a user, and decides whether to open its own session.
 
     ## Who sends the message, and who reads it?
@@ -94,3 +110,10 @@
         **3. Run the sign-in and inspect the response.** Open a separate browser session for the test user. If you use SAML-tracer, start it in the test browser before signing in. Open the tile for an IdP-initiated test, or start at the SP if it requires SP initiation. Find the response posted to the configured ACS. In the decoded SAML view, compare issuer, audience, and NameID with the expected values. Keep the trace local because it can contain a live assertion and user data.
 
         **4. Verify the receiving app accepted the sign-in.** Check the user shown in the signed-in app or the SP's authentication log. If the SP also supports the other initiation flow, run it and compare where the browser starts and whether there is an authentication request. If the SP rejects the response, use its error to identify which setting to compare. If Okta blocks the sign-in before issuing a response, use the Okta System Log and check the user's assignment and authentication policy.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain IdP, SP, assertion, ACS URL, and audience in plain language.
+    - [ ] Distinguish where Okta's authentication ends and SP validation begins.
+    - [ ] Identify which evidence proves the receiver accepted the correct user.
+

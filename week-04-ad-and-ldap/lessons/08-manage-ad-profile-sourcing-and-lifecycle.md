@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: When AD changes, what should change in Okta?
+
+    An AD integration can supply profile values, validate passwords, and influence lifecycle. Those are separate controls. Source priority determines which system supplies the user's profile, while delegated authentication determines where the password is checked.
+
+    Suppose HR is the primary profile source while AD validates the user's password. A Department change in AD may not control the final Okta field. A disabled AD account's effect on Okta also depends on sourcing and lifecycle configuration.
+
+    ### Follow the logical flow
+
+    1. Identify the linked AD and other source accounts for the user.
+    2. Check which source is primary and who owns the specific profile attribute.
+    3. Trace an AD import through the inbound mapping.
+    4. Inspect configured lifecycle behavior when an AD account is disabled or re-enabled.
+    5. Verify Okta status and target app assignments separately after the test.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     ## Decide what AD controls
 
     A **profile source** supplies authoritative data for a linked Okta user. AD profile sourcing is enabled by default when you install the agent. You can inspect it under **Directory → Directory Integrations → AD instance → Provisioning → To Okta → Profile & Lifecycle Sourcing**. A link identifies the directory account for this user. The source priority and inbound mapping determine which data can update the user's Okta profile.
@@ -51,6 +67,12 @@
     | Source priority | Determines the default owner and lifecycle authority. |
     | Attribute priority | Can select a different source for one field. |
     | Reactivation | Verify the configured action, account status, return of app access, and target account state. |
+
+    ### Lesson completion checklist
+
+    - [ ] Distinguish authentication authority from profile authority.
+    - [ ] Predict what changes when AD disables a user.
+    - [ ] Show where to verify the chosen source and account state.
 
 === "Quiz"
 

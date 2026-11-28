@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How can an app receive data without an account update?
+
+    At sign-in, a federation protocol can send values about a user in an authentication message. A SAML assertion or a WS-Federation response is not the same operation as updating an app account through provisioning.
+
+    Suppose the app needs the user's cost center. Okta may keep that value in the user profile, map it to the app profile, and include it in a SAML attribute. The app must then recognize the named claim and decide what to do with it.
+
+    ### Follow the logical flow
+
+    1. Read the correct field on the Okta user or app user profile.
+    2. Configure the attribute or claim name expected by the receiving app.
+    3. Preview the configured value, then make a fresh test sign-in.
+    4. Inspect the actual federation message and the receiver's interpretation.
+    5. If the receiving account also needs a stored value, examine provisioning independently.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     Security Assertion Markup Language (SAML) carries identity data to a receiving service during sign-in. An assertion is the identity statement that the receiver evaluates. The receiving application validates the configured SAML signature. Trace an attribute from its stored value into the assertion and then into the receiver's claim handling.
 
     ### Separate stored values, provisioning, and sign-in claims
@@ -54,6 +70,12 @@
 === "Revision"
 
     Verify claims in a fresh assertion or token. Check the receiving endpoint, intended audience, identity match, and how the app reads the claim.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain a sign-in claim versus a provisioned account attribute.
+    - [ ] Identify why the claim's name matters to the receiver.
+    - [ ] Show what evidence proves the app received the intended value.
 
 === "Quiz"
 

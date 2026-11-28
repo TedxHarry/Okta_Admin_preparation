@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Who supplies the correct field when systems disagree?
+
+    HR, Active Directory, and Okta can hold overlapping employee details. A profile-source setting determines which eligible system should supply a user's data, while source priority and mappings determine which stored value wins.
+
+    Suppose HR says Finance but AD says Sales. You cannot determine the correct Okta result by looking only at the label **Department**. You need to identify the linked accounts, chosen source, and mapping for that field.
+
+    ### Follow the logical flow
+
+    1. Inspect the source accounts linked to the same user.
+    2. Find the primary profile source and any attribute-level override.
+    3. Compare Department in each applicable source.
+    4. Trace the chosen inbound mapping into the Okta user profile.
+    5. Verify the downstream effect on membership and app access if a rule depends on Department.
+
+    **Before the lab:** Write down the result you expect for each test user. The lab will show whether the configuration produced that result.
+
     Open a user under **Directory → People → Profile**. The Department field shows one value. If it shows **Finance**, where did that value come from? The answer could be an edit in Okta, an import from Active Directory (AD), or data from a human resources (HR) system that stores employee records. The field label looks the same in each case. The **profile source** tells you which system Okta relies on for the user's profile.
 
     ## How an external system becomes a source
@@ -77,3 +93,10 @@
         **3. Give the field its own source.** Restore the first source above the second. Open **Lab Cost Center** in **Profile Editor**, choose **Override profile source**, and give the second source priority for the field. Save, process an update from the second source, and check the same user profile. The code should now come from the second source while the first source still has priority for the overall profile. If the value differs, inspect the source account link, inbound mapping, attribute override, and import status in that order.
 
         **4. Try Okta ownership and review the lifecycle settings.** Set **Lab Cost Center** to **Inherit from Okta**. As an admin with profile-editing permission, enter `LAB-LOCAL` on the test profile. Process a source update for the linked test account and verify that **Lab Cost Center** still shows the Okta-managed value. In **Provisioning → To Okta** for the profile source, locate its lifecycle options. Read which action is configured for deactivation and which statuses the connector can reactivate. Restore the original source order, field sourcing setting, mapping rows, and source values. Run the appropriate sync to return the test profile to its starting values and verify them in **People**. The live source-driven deactivation exercise belongs in the directory and provisioning labs, where you can compare the source status, the Okta status, and the app access that follows.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain profile source versus mapping.
+    - [ ] Predict the value that wins for a user linked to multiple systems.
+    - [ ] Show the earliest point where an incorrect result appears.
+

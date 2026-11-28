@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How does Okta automate a sequence of lifecycle actions?
+
+    A group rule evaluates a condition to manage membership. Okta Workflows can respond to an event and run a sequence of connected steps, including reading the user, testing a value, and changing a group through supported actions.
+
+    Suppose a new employee is activated. A workflow might read that person's Department and add them to a lab group only if the value matches. If the read or the condition fails, a later group action should not be assumed to have run.
+
+    ### Follow the logical flow
+
+    1. Identify the event card that starts the flow and the user ID it provides.
+    2. Add an action card that reads the same user's current profile.
+    3. Compare a specific attribute with the intended test value.
+    4. Run the supported group action when the condition is met.
+    5. Inspect the execution history and resulting group membership; then disable and reset the lab.
+
+    **Before the lab:** Write down the result you expect for each test user. The lab will show whether the configuration produced that result.
+
     In the earlier lessons, a group rule maintained membership as a profile value changed. An app integration then handled the account lifecycle. **Okta Workflows** lets you define a sequence of actions around a lifecycle event. For example, when a user is activated, a flow can read that user's profile, decide whether the user qualifies, and add them to a specific group.
 
     ## Read the flow from left to right
@@ -71,3 +87,10 @@
         **3. Check a missing or unexpected result.** If there is no run, verify the flow is on, then confirm the activation in **Reports → System Log** and check that the Workflows connection points to that same org. If a run stopped after the profile read, compare the actual Department with the condition. If the membership action failed, check the group ID, the user ID, and the connector's group management permissions.
 
         **4. Reset the lab.** Turn the flow off and disable detailed input/output saving if you enabled it. Remove the matching test user from the lab group. The flow and its history are available for review when you return.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain event, action, function, input, and output cards.
+    - [ ] Predict which cards run for a matching versus nonmatching test user.
+    - [ ] Identify where to investigate a stopped workflow without guessing.
+

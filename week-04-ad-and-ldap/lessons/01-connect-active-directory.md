@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why does Okta need an AD agent?
+
+    Active Directory holds users and groups inside the organization's Windows network. Okta runs in the cloud. The Okta AD agent is a Windows service that gives Okta a supported way to communicate with that on-premises directory without moving the domain controller into Okta.
+
+    Imagine a user exists in AD but not in Okta. Installing the agent is only the connection step. The administrator still needs to register it, select the objects to import, and confirm what appears.
+
+    ### Follow the logical flow
+
+    1. Prepare a supported Windows host that can reach AD and Okta.
+    2. Install and register the AD agent with the appropriate identities and permissions.
+    3. Check the agent's outbound connection to Okta and its directory path to a domain controller.
+    4. Configure the intended user and group import scope.
+    5. Run a safe test import and verify the exact objects, not just the agent's health status.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     Active Directory Domain Services, or **AD DS**, stores information about users, groups, computers, and other objects in a Windows domain. A **domain controller** runs AD DS and answers requests for that domain. The **Okta AD agent** is a Windows service that communicates with the domain and your Okta org. It gives Okta a way to work with the directory while the directory stays on your network.
 
     ## Know which part you are looking at
@@ -70,6 +86,12 @@
     | Cloud connection | Agent starts outbound HTTPS to Okta. AD reachability is a separate path. |
     | Registration identity | Okta admin with directory and agent permissions. |
     | Runtime identity | Windows service account with AD permissions scoped to the operation. |
+
+    ### Lesson completion checklist
+
+    - [ ] Identify the agent, domain controller, and Okta directory integration.
+    - [ ] Explain why an online agent does not prove an import or sign-in succeeded.
+    - [ ] Identify the two network paths and the permissions each operation needs.
 
 === "Quiz"
 

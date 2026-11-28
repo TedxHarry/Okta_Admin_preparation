@@ -2,6 +2,16 @@
 
 Start here to learn what Okta stores about a user, how that person gets an active account, and what happens to their access when you suspend or deactivate them.
 
+## Start with the story
+
+A new employee joins, needs an Okta account, receives applications, may need sign-in recovery, and eventually changes roles or leaves. These are different operations on the same account, so learn them in sequence.
+
+**Follow the logic:** Identify the correct person → create or import their Okta account → complete activation → read the profile and status → find the actual application-assignment path → recover access if it fails → suspend or deactivate when appropriate.
+
+**What to prove:** The same account and its status under **Directory → People**, its groups and app assignments, the sign-in outcome, and any connected application's separate account state. An Okta record existing does not prove the user has completed setup, and an app tile does not prove provisioning.
+
+Start with [Lesson 1](manage-users/01-read-an-okta-user-record.md), then work through the labs and explain each action before performing it.
+
 ## Theory
 
 1. [Read an Okta user record](manage-users/01-read-an-okta-user-record.md)

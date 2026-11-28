@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How does one behavior rule affect only certain users?
+
+    An app authentication policy can include a rule for a specified group and a behavior condition. The group narrows which users can match; the behavior evaluates whether a sign-in is familiar. A later rule handles sign-ins that miss the earlier condition.
+
+    Suppose only the Support team should face an extra challenge for a new location. A test user outside Support is a necessary control. Without that comparison, a prompt might be caused by another rule or a different authentication requirement.
+
+    ### Follow the logical flow
+
+    1. Choose the application, test group, and a user outside the group.
+    2. Create or inspect the named behavior and its history settings.
+    3. Place the intended group-scoped rule in the app authentication policy.
+    4. Configure the behavior expression or condition and required authentication.
+    5. Test a member and nonmember, then inspect the matched rule and behavior outcome.
+
+    **Check the reasoning:** Before activating or changing a rule, predict what the control user should see. Verify the real outcome before interpreting it.
+
     ## What makes a sign-in new?
 
     Okta evaluates familiar context over a recent history, with the window depending on the behavior type. A context can become unfamiliar again when it falls outside that window. Okta tracks sign-in events with distinct session context, so repeatedly opening an app in the same session is a poor way to build history or test a context change.
@@ -75,6 +91,12 @@
     | Rule group | Which users the rule can match |
     | Custom expression | Which behavior results satisfy the expression |
     | Rule action | The proof Okta requires for a matching request |
+
+    ### Lesson completion checklist
+
+    - [ ] Explain what group scope changes and what it does not.
+    - [ ] Predict the result for a familiar sign-in and a changed-context attempt.
+    - [ ] Show why repeated visits in one session are a weak behavior test.
 
 === "Quiz"
 

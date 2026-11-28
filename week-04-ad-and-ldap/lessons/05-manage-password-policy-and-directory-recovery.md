@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Where is the password validated and changed?
+
+    A password policy can apply different settings depending on whether Okta or a connected directory validates the password. Recovery may involve both systems. Before resetting anything, identify who owns the password and which policy applies.
+
+    Suppose an AD-sourced user cannot reset a password. Changing an Okta complexity setting may not fix a missing AD write permission. You need to check the policy, agent, and directory operation in order.
+
+    ### Follow the logical flow
+
+    1. Read the affected user's account source and effective Password authenticator policy.
+    2. Determine whether Okta, AD, or LDAP validates the credential.
+    3. Inspect the allowed recovery method and required enrollment.
+    4. Test the recovery path in a safe account and find where the operation runs.
+    5. Check the resulting password state, sign-in, and any directory-side error.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     A **password authenticator** lets a user prove their identity with a password. In Okta Identity Engine, open **Security → Authenticators → Setup → Password → Actions → Edit** to inspect password policies. The policy selects an authentication provider and applies rules to the users in scope. Identify where the password lives before changing requirements or recovery settings.
 
     | Setting | What to check |
@@ -54,6 +70,12 @@
     | AD minimum and complexity | Apply the effective AD requirements. |
     | Okta recovery | Check Password rule scope and enrolled recovery methods. |
     | AD reset permissions | Reset Password, plus Write Property for pwdLastSet and lockoutTime. |
+
+    ### Lesson completion checklist
+
+    - [ ] Explain the difference between Okta-managed and AD-delegated password validation.
+    - [ ] Determine which system must accept a directory password reset.
+    - [ ] Verify both recovery and a new sign-in instead of assuming a completed dialog proves success.
 
 === "Quiz"
 
