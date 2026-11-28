@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why does Group Push need a separate group?
+
+    Group-based app assignment gives users the app. Group Push maintains groups and memberships inside a supported receiving app. They have different targets, and Okta requires separate groups when using both features for the same integration.
+
+    Suppose a Sales employee receives a CRM account through an assignment group. A different Okta push group can then place that already-provisioned user into the CRM's Sales group. The target app still controls what the group means for authorization.
+
+    ### Follow the logical flow
+
+    1. Create separate disposable app-assignment and push groups.
+    2. Assign and provision the test user to the supported target app.
+    3. Configure Group Push for a new target group or Group Linking for an existing supported target group.
+    4. Add the provisioned user to the Okta push group and verify target membership.
+    5. Remove push-group membership and check the target before removing app access.
+
+    **Before the lab:** Write down the result you expect for each test user. The lab will show whether the configuration produced that result.
+
     In [Lesson 5](05-application-provisioning.md), you gave a test user an app assignment and looked up the account that Okta provisioned. A target app can also have groups of its own. **Group Push** lets Okta create or link a group in a supported app and manage who belongs to that group.
 
     ## Why the lab uses two groups
@@ -69,3 +85,10 @@
         **4. Remove the assignment last.** Once the target membership is gone, remove the test user from **LAB-SCIM-App-Users**. Verify the assignment is gone and the receiving account is inactive if **Deactivate Users** is enabled. Compare the two outcomes. One action removed group membership inside the app. The other removed the app assignment and initiated deprovisioning.
 
     If you do not have a group-capable target yet, use the [Foundations group assignment lab](../../week-01-foundations/lessons/04-application-assignment-and-dashboard.md) to practice tracing the user's app assignment. The target group and membership checks in this lesson require a working Group Push connection.
+
+    ### Lesson completion checklist
+
+    - [ ] Choose between app assignment, Group Push, and Group Linking.
+    - [ ] Explain why missing target accounts can cause missing pushed members.
+    - [ ] Verify target membership independently of the app assignment.
+

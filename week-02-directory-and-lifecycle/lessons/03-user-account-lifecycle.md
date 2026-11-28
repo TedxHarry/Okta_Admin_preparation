@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: What changes when an account is suspended versus deactivated?
+
+    Suspension blocks sign-in while retaining the person's Okta assignments. Deactivation begins removing those assignments. The user record may remain in Okta after either operation, so record existence alone does not tell you whether access is usable.
+
+    Suppose an employee takes a one-week leave. Suspension may fit a temporary pause. Permanent departure may require deactivation plus verification of accounts and sessions in connected applications.
+
+    ### Follow the logical flow
+
+    1. Start with one active non-admin test user and record their assigned apps.
+    2. Suspend the account and verify its status, sign-in, and preserved assignments.
+    3. Restore the account through the supported action and confirm sign-in.
+    4. Deactivate the disposable account and inspect what happens to assignments.
+    5. Verify connected application results separately if the lab has provisioning.
+
+    **Before the lab:** Write down the result you expect for each test user. The lab will show whether the configuration produced that result.
+
     In Foundations you activated a user for the first time. Now start with someone who already has access. Open their record under **Directory → People** and ask two questions. Can this person sign in to Okta? Which applications has Okta assigned to them? Those questions have different answers when you suspend a user.
 
     ## What changes when you suspend someone?
@@ -60,3 +76,10 @@
         **3. Reactivate the same record.** From the deactivated user's page, select **Activate** and follow the offered activation or password setup flow. Complete any email step in the test browser. Once the record shows **Active**, sign in and inspect the dashboard. Check the bookmark assignment in the admin window too. If the bookmark already returned, examine whether a group grants it before making a direct assignment.
 
         **4. Restore the direct grant and trace the changes.** If the bookmark is missing, repeat **Assign → Assign to People** for this user and refresh the test dashboard. In the admin window open **Reports → System Log**, narrow the time range to the lab, and search for the disposable username. Expand the suspension and deactivation entries. Read **Actor** to identify who initiated each action and **Target** to identify whose account changed. The user's current status shows where the account ended up. The log lets you reconstruct how it got there.
+
+    ### Lesson completion checklist
+
+    - [ ] Predict sign-in and assignment outcomes for suspension.
+    - [ ] Explain why a deactivated record may still be visible.
+    - [ ] Show the difference between Okta account status and downstream app state.
+
