@@ -2,6 +2,8 @@
 
 === "Theory"
 
+    **Boot camp goal.** Diagnose a rule that is inactive, misconfigured, still processing, or blocked by an exception. Practice safe edits and distinguish configuration events from membership events.
+
     A user’s Department matches the rule, but the user is missing from the target group. Start by checking the rule state, the user’s profile and status, and the rule’s exclusions. Then use the group member list and System Log to verify the outcome.
 
     ### Read the rule state and user state separately
@@ -65,6 +67,14 @@
     | Limits and scope | 2,000 rules per org, 100 target groups per rule, 100 named exceptions per rule. Rules cannot assign users to groups with admin privileges. |
 
     [Rule limitations](https://support.okta.com/help/s/article/okta-group-rule-limitations-and-restrictions?language=en_US) · [Group rules](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-about-group-rules.htm)
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] Predict the difference between deactivating and deleting a group rule.
+    - [ ] Find a user who meets the condition but is excluded. Show the rule, exception, and the current group membership.
+    - [ ] Explain what evidence would prove an event was caused by a rule instead of a manual addition.
 
 === "Quiz"
 

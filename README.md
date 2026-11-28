@@ -5,7 +5,7 @@ Start with [Module 1 · Manage Users](reader/modules/manage-users.md). Each less
 ## Course outline
 
 - [Module 1 · Manage Users](reader/modules/manage-users.md)
-- [Module 2 · Manage Groups](reader/modules/manage-groups.md)
+- [Module 2 · Manage Groups](reader/modules/manage-groups.md) · [Start with the boot camp primer](reader/modules/manage-groups/00-understand-groups-and-access-flow.md)
 - [Module 3 · Manage Profiles](reader/modules/manage-profiles.md)
 - [Module 4 · Active Directory Integration](reader/modules/active-directory.md)
 - [Foundations](week-01-foundations/)

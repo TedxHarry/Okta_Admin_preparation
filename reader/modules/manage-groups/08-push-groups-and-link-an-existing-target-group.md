@@ -2,6 +2,8 @@
 
 === "Theory"
 
+    **Boot camp goal.** Distinguish account provisioning from target group membership, choose Group Push or Linking, and verify the mapping and member list inside the receiving system.
+
     A user can appear in an app’s account list and still be missing from the group that grants a role there. Troubleshoot the account and group membership as separate operations.
 
     ### Follow the change from Okta to the target
@@ -16,6 +18,25 @@
     Use separate Okta groups for app assignment and Group Push. A user who needs the downstream group first needs to be assigned and provisioned to the app. During offboarding, remove the person from the push group first, verify downstream membership removal, and then remove their app assignment if no other access is required. This gives the connector a chance to remove the membership while the account relationship still exists.
 
     [Group Push prerequisites](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-group-push-prerequisites.htm) · [App assignments and Group Push](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/app-assignments-group-push.htm)
+
+    ### Worked example: one app, two Okta groups
+
+    Imagine an accounting app that supports provisioning and Group Push. Two Okta groups serve different purposes:
+
+    | Group | Purpose | Result |
+    | --- | --- | --- |
+    | `LAB-Accounting-App` | Assigned to the accounting app | Eligible members receive the app assignment and, with provisioning enabled, a target account |
+    | `LAB-Accounting-Push` | Configured on the app's **Push Groups** tab | Eligible members join the accounting group inside the target app |
+
+    **First, the assignment:** Put User A in `LAB-Accounting-App`. Verify the app assignment, then confirm the target account was created or already exists. Merely placing A in the push group does not create that missing account.
+
+    **Next, the target membership:** Add User A to `LAB-Accounting-Push` and push that group. Check the target group's ID and member list. If the accounting group is already present in the target application, use **Group Linking** instead of creating a same-named duplicate, provided the connector supports linking.
+
+    **Then, a removal:** Remove User A from the push group and prove the user is no longer a member of that target group *while the account is still provisioned*. Only then remove A's app assignment if A should no longer have the app. The exact account deactivation or deletion behavior comes from the connector's provisioning settings.
+
+    **Failure exercise:** Repeat the reasoning for User B, who belongs to the push group but has never been assigned or provisioned to the app. Predict whether B can appear downstream, and compare your answer with [Group Push prerequisites](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-group-push-prerequisites.htm). This is a paper exercise unless your lab has a disposable supported connector.
+
+    [Okta · App assignments and Group Push](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/app-assignments-group-push.htm) · [Okta · Group Push operations](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-group-push-operations.htm)
 
     ### Choose how to push the group
 
@@ -67,6 +88,14 @@
     | Create or link | Choose **Create Group** for a new target group and **Link Group** for an existing one on a supported connector. |
     | Confirm success | Verify the downstream user, group ID, and member list. |
     | Preserve a target group | Deactivate to pause the mapping or unlink and leave to end management and retain the group. |
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] Explain why an Okta user must be assigned and provisioned before their membership can be pushed.
+    - [ ] Choose between creating a new target group and linking an existing target group; identify the required connector support.
+    - [ ] Walk through safe offboarding: remove push-group membership, verify downstream removal, then change the app assignment.
 
 === "Quiz"
 

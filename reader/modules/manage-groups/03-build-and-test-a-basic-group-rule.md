@@ -2,6 +2,8 @@
 
 === "Theory"
 
+    **Boot camp goal.** Read a basic rule from its input condition to target groups, predict matches before activation, and verify that a user whose attribute changes enters or leaves the expected group.
+
     A Finance analyst joins the company. Today someone adds them to the right group by hand. Next month the analyst moves to Operations. Who remembers to remove that membership? A **group rule** makes the membership follow a condition you can test. In this lesson, the rule reads **Department** from the Okta user profile and adds qualifying users to a test group.
 
     ## Read the rule from left to right
@@ -70,6 +72,14 @@
     | **Verification** | Inspect the exact target, member, and membership origin. Retest a user who stops qualifying. |
 
     **Exam focus.** Create a basic group rule, use test users to prove its condition, and verify target membership. The custom app integration use case builds on this skill by asking you to use Okta Expression Language and assign a group to an app. [Okta Administrator Performance Exam Study Guide](https://certification.okta.com/page/administrator-performance-exam-study-guide)
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] Write down who should match a Department rule, including one user who must not match.
+    - [ ] Preview both users, activate the disposable rule, and compare real membership with your prediction.
+    - [ ] Change the Department of one test user; check whether the group membership changes and whether other access paths remain.
 
 === "Quiz"
 

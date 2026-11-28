@@ -2,6 +2,8 @@
 
 === "Theory"
 
+    **Boot camp goal.** Investigate missing app tiles, failed sign-ins, and missing downstream roles as different incidents, using the right records and time-matched policy events.
+
     “I am in the group, but I cannot open the app” can mean the tile is missing, Okta denied sign-in, or the app opened with the wrong permissions. Ask the user which happened, then record the precise username, app instance, and attempt time. Use those details to tie the current settings to the right event.
 
     ### Follow the evidence from group to target
@@ -51,6 +53,14 @@
     | Sign-in succeeds, role missing | Downstream account, group membership, and role. |
     | Group-scoped device rule misses | Group membership, device registration, assurance result, and the fallback rule. |
     | Friendly name changed | Governance display configuration and the underlying group ID. |
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] For a missing app tile, show which exact assignment path you would inspect first.
+    - [ ] For a denied sign-in, identify the attached app policy, matched rule, and System Log evidence.
+    - [ ] For a successful sign-in with no downstream role, identify the account, target group, and role evidence you would collect.
 
 === "Quiz"
 

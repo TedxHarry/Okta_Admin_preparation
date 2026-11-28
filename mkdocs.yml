@@ -86,6 +86,7 @@ nav:
       - End-to-end project: modules/manage-users/user-lifecycle-project.md
   - Module 2 · Manage Groups:
       - Overview: modules/manage-groups.md
+      - Boot camp primer · Understand groups and access flow: modules/manage-groups/00-understand-groups-and-access-flow.md
       - Lesson 1 · Identify the group and its owner: modules/manage-groups/01-identify-the-group-and-its-owner.md
       - Lesson 2 · Create a group and manage membership: modules/manage-groups/02-create-a-group-and-manage-membership.md
       - Lesson 3 · Build and test a basic group rule: modules/manage-groups/03-build-and-test-a-basic-group-rule.md

@@ -2,7 +2,11 @@
 
 === "Theory"
 
+    **Boot camp goal.** Identify a group by ID and source, trace who controls its membership, and connect a membership record to a specific application grant. **Evidence:** the exact group record, user membership, and app assignment.
+
     A manager asks you to add Jordan to `Finance Access`. Search in **Directory → Groups** and you might find a group created in Okta and a similarly named group imported from Active Directory. Before changing membership, answer three questions. **Which group did the manager mean? Which system controls its membership? What does that group grant?**
+
+    If you are still learning what membership, app assignment, provisioning, and downstream permissions mean, complete the [boot camp primer](00-understand-groups-and-access-flow.md) first. It includes a two-user exercise that lets you prove each difference.
 
     ## Separate the user, membership, and access grant
 
@@ -60,6 +64,14 @@
     | Special groups | **Everyone** has broad membership. **Okta Administrators** has a specific sign-on policy purpose. Use a dedicated test group for practice. |
 
     **Exam focus.** Be ready to explain the difference between an Okta group and an AD-sourced group, identify the authority that controls membership, and prove whether the group grants an app. This is the starting point for group rules and custom app assignment. [Okta Administrator Performance Exam Study Guide](https://certification.okta.com/page/administrator-performance-exam-study-guide)
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] Find two similarly named groups from different sources. Which ID and source does the app actually reference?
+    - [ ] Take an imported member. Where would you make a lasting membership change, and how would you prove that an import applied it?
+    - [ ] Explain why membership alone cannot prove that the user can access the application.
 
 === "Quiz"
 

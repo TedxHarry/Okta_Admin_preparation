@@ -2,6 +2,8 @@
 
 === "Theory"
 
+    **Boot camp goal.** Translate requirements into an explicit Boolean condition, distinguish AND from OR, and prove the expression with test users representing every relevant combination.
+
     A contractor belongs to the Finance population group. An employee also belongs to Finance and has completed the required training. The access request says both memberships are required. In [Lesson 3](03-build-and-test-a-basic-group-rule.md), you used a Basic rule to test one source. In this lesson, you will express exactly which combinations qualify and prove the result before activating the rule.
 
     ## Decide who should qualify
@@ -100,6 +102,14 @@
     | Skip one person | Use the rule’s named exception and verify the resulting target membership. |
 
     **Exam focus.** Translate the requirement into a Boolean condition, test a user who should miss, and verify the intended target after activation. This supports the custom app integration use case, which asks you to use OEL and assign a group to an app. [Okta Administrator Performance Exam Study Guide](https://certification.okta.com/page/administrator-performance-exam-study-guide)
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] Build a truth table for users in A only, B only, both, and neither.
+    - [ ] Explain why a user who belongs to both groups cannot distinguish an AND rule from an OR rule.
+    - [ ] Preview the advanced condition for all four cases and identify the exact group IDs or attributes the expression reads.
 
 === "Quiz"
 

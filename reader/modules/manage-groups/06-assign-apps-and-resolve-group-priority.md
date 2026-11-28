@@ -2,6 +2,8 @@
 
 === "Theory"
 
+    **Boot camp goal.** Trace every app-assignment path for a user, then decide which group supplies app-specific values when more than one assigned group applies.
+
     A user belongs to two groups that both assign the same app. Removing one membership may leave the app assigned. The remaining group can also supply a different app role or license. To predict the result, trace the active assignment paths first, then inspect the values the user inherits.
 
     ### Trace the app assignment
@@ -70,6 +72,14 @@
     | Individual to group | Confirm a matching group assignment, convert the selected user, and verify the **Group** type. |
     | Priority vs. combining | Read the app’s group order for a priority-based field. Check the schema and attribute settings for eligible array combining. |
     | Policy order | Read the app sign-in policy’s rules in order to determine the authentication requirement. |
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] A user belongs to East and West; both assign an app. Predict what happens when East membership ends.
+    - [ ] Identify whether a user has an Individual or Group assignment before attempting to change ownership.
+    - [ ] Where supported, change app group priority in a safe lab and confirm which group-supplied app value wins.
 
 === "Quiz"
 
