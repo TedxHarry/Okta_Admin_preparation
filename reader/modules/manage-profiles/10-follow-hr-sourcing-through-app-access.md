@@ -2,6 +2,23 @@
 
 === "Theory"
 
+    ## Start here: How does an HR update become application access?
+
+    An HR-driven lifecycle uses several distinct decisions. The source supplies a worker record, Okta matches or creates the identity, attributes can influence group membership, and app assignments can trigger provisioning to receiving systems.
+
+    Imagine a new worker joins Finance. Receiving the HR record does not by itself mean the employee has an app account. Each stage needs the correct configuration and a successful result.
+
+    ### Follow the logical flow
+
+    1. Read the HR worker and import the supported source fields.
+    2. Match or create the linked Okta user and verify account status.
+    3. Apply source priority and inbound mapping to store Department.
+    4. Evaluate membership rules and application assignments.
+    5. Provision the supported target account and verify its identity and permissions.
+    6. For a move or departure, trace which stages reverse or change access.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     An **authoritative source** is the system that supplies the trusted value for a profile field or lifecycle decision. In HR-driven provisioning, a human resources system supplies worker data, Okta uses that data to decide who receives access, and an app connector carries out supported changes in the receiving application. Each system stores its own record, so you can verify where a change stopped.
 
     ## Read the path from the worker to the app
@@ -60,6 +77,12 @@
 === "Revision"
 
     Follow the saved Okta profile value into the group rule, app assignment, and receiving account. For leavers, verify the source lifecycle action, Okta account state, and downstream deprovisioning separately.
+
+    ### Lesson completion checklist
+
+    - [ ] Describe the complete HR-to-target flow without skipping matching or mapping.
+    - [ ] Predict what happens when the Department value changes.
+    - [ ] Identify where to investigate if the app account is missing despite a correct HR record.
 
 === "Quiz"
 

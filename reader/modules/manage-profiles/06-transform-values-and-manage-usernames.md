@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: What does an expression change?
+
+    Okta Expression Language calculates a value from existing inputs. A mapping expression can join, format, or select values, but it cannot repair an incorrect source record or guarantee that a downstream connector runs.
+
+    Suppose a receiving app requires a lowercase username. The expression might transform the correct source username, while the underlying Okta login remains unchanged. You must inspect which target field the expression writes.
+
+    ### Follow the logical flow
+
+    1. Identify the input field and the exact mapping direction.
+    2. Write the expected output for at least two distinct test users.
+    3. Choose a supported expression and preview each result.
+    4. Save and inspect the field that received the output.
+    5. If this is a downstream username, verify the receiving account only after a supported provisioning operation.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     Okta Expression Language (EL) calculates values for mappings and supported username settings. Check the source field, the expected output type, and the saved result before relying on an expression.
 
     ### Choose the input for the mapping direction
@@ -74,6 +90,12 @@
 === "Revision"
 
     Check which editor evaluates the expression and which object it can read. Preserve the exact format of identifiers. Verify changes to the app username independently of the Okta login.
+
+    ### Lesson completion checklist
+
+    - [ ] Identify the difference between source and target values in an expression.
+    - [ ] Explain why an expression's preview is not evidence of a target write.
+    - [ ] Test a username change without assuming it changes the Okta login itself.
 
 === "Quiz"
 

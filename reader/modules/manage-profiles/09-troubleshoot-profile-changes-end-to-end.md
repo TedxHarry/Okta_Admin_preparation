@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How do you locate the first broken step?
+
+    A source, Okta user, app user profile, and receiving application can each hold different copies of a field. Troubleshooting becomes clearer when you check the same user and the same field in order.
+
+    Suppose HR shows Finance, Okta shows Sales, and the receiving app shows Operations. The earliest demonstrated difference is between HR and Okta. Fixing the app's outbound mapping first may only hide the real problem.
+
+    ### Follow the logical flow
+
+    1. Confirm the exact source account, source value, and import result.
+    2. Check the linked Okta user's stored value and its source priority.
+    3. Inspect the outbound mapping and app user profile.
+    4. Find the provisioning event and the receiving account's actual value.
+    5. Correct the earliest verified break, then recheck every later stage.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     Troubleshoot a profile change by reading the source record, the Okta user profile, the app user profile, and the receiving account in order. Find the first stage where the value differs from the expected result, then verify that same field through the remaining stages after making the correction.
 
     ### Follow one change across the records
@@ -35,6 +51,12 @@
 === "Revision"
 
     Start at the first boundary where the stored value differs. Compare the source, Okta profile, app user, connector operation, and receiving account using the same test identity.
+
+    ### Lesson completion checklist
+
+    - [ ] Trace a field through all four records.
+    - [ ] Separate a stored attribute issue from a sign-in assertion issue.
+    - [ ] Explain why fixing the last visible symptom first may not fix its cause.
 
 === "Quiz"
 

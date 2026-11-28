@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: When does a user need a different schema?
+
+    A user type determines which Okta profile schema a person uses. It helps when one population needs different required fields or mappings. The `userType` profile attribute is only a stored value; it is not the user's assigned schema.
+
+    Suppose employees and contractors need different fields. Writing `Contractor` into `userType` does not automatically move the user to a Contractor schema. An administrator must change the assigned user type using the supported workflow.
+
+    ### Follow the logical flow
+
+    1. Identify the two populations and the fields each really requires.
+    2. Choose whether a custom type is necessary instead of adding a general field.
+    3. Create the custom type and inspect its inherited base attributes.
+    4. Assign a disposable user to that type through the documented process.
+    5. Verify the displayed assigned type, its profile fields, and any affected mappings.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     A custom user type lets an administrator give a population its own profile schema and app property mappings. Decide which attributes belong to that type and which should be shared with the default type.
 
     ### Separate the assigned type from the profile label
@@ -56,6 +72,12 @@
     | Predict values after a type change | Match the attribute name and data type in both schemas. |
     | Map users of different types to one app | Select the intended type and direction in Profile Editor. |
     | Delete a custom type | Verify it has zero assigned users before deletion. |
+
+    ### Lesson completion checklist
+
+    - [ ] Explain the difference between assigned user type and the `userType` attribute.
+    - [ ] Predict which fields become available after changing type.
+    - [ ] Explain why you must review mappings and required fields before a type change.
 
 === "Quiz"
 

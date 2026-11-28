@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: What happens when two systems disagree about one user?
+
+    An employee can be linked to both HR and Active Directory. Source priority determines which eligible system supplies the user's profile, while attribute-level source priority can choose a different authority for an individual field.
+
+    Suppose HR reports Finance but AD still reports Sales. Changing a mapping without checking the chosen source may do nothing. First learn which system is allowed to provide Department for that particular user.
+
+    ### Follow the logical flow
+
+    1. Find all linked source accounts for one test employee.
+    2. Check which source is primary and whether Department has an attribute-level override.
+    3. Inspect the inbound mapping from the selected source.
+    4. Run or observe a supported update and verify the stored Okta value.
+    5. Check effects on groups, app assignments, and lifecycle separately when relevant.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     When several integrations link to the same user, Okta uses source priority and attribute-level settings to determine which system supplies each field. Verify the source assignment and the inbound mapping before interpreting the stored value.
 
     ### Identify the primary profile source
@@ -43,6 +59,12 @@
 === "Revision"
 
     Read the applicable primary source and the field's source priority together. Verify the inbound mapping and persisted value. Check lifecycle authority separately when a field uses an override.
+
+    ### Lesson completion checklist
+
+    - [ ] Distinguish linked accounts from authoritative profile sources.
+    - [ ] Predict which Department should win when priorities differ.
+    - [ ] Describe what evidence is required before changing source priority.
 
 === "Quiz"
 

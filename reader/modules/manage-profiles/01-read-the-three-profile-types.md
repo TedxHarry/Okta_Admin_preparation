@@ -2,6 +2,21 @@
 
 === "Theory"
 
+    ## Start here: What is a profile, and why are there several types?
+
+    A profile stores values about one record. A schema defines which fields that kind of record may have. Okta keeps a user profile, a group profile, and an app user profile; the receiving app can hold yet another account record.
+
+    Imagine an employee's Department is Finance in Okta but Operations in a connected app. You must first identify which profile holds each value. Editing a schema changes what fields are possible, while editing the person's profile changes an actual value.
+
+    ### Follow the logical flow
+
+    1. Find the exact employee under **Directory → People** and read their Okta profile.
+    2. Open **Directory → Profile Editor** to see the schema that defines the fields.
+    3. Inspect the app user profile for the same integration and account.
+    4. Check the relevant mapping and, if applicable, the receiving account to learn where the values differ.
+
+    **Check your reasoning:** Before configuring the feature, write down what should happen to one test user and which record will prove it. The detailed theory below explains the limits and special cases.
+
     Okta Universal Directory stores user profiles, group profiles, and app user profiles. A receiving application can also store its own account record. Identify the record that holds the value and the operation that updates it before changing a profile or mapping.
 
     ### Separate the schema from the record
@@ -44,6 +59,12 @@
     | What value does this person have? | The actual user profile under Directory → People. |
     | What fields describe this Okta group? | Groups in Profile Editor. Check the group’s People list for membership. |
     | Which direction sends Okta values to the app schema? | Okta to app. Verify the app user record and any downstream write separately. |
+
+    ### Lesson completion checklist
+
+    - [ ] Explain schema versus profile without mixing definitions with values.
+    - [ ] Identify each of the three Okta profile types.
+    - [ ] Show where the actual value resides before proposing a change.
 
 === "Quiz"
 
