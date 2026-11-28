@@ -2,10 +2,16 @@
 
 Use an isolated Okta Identity Engine lab org, an admin who can create and activate users, and two different email addresses or aliases you control. Use a separate browser session for each test sign-in. See the [module lab setup](hands-on-labs.md#before-you-start) for shared prerequisites and test data.
 
-1. Go to **Directory → People → Add Person**. Select **Okta User (default)** where shown. Enter first name `Lab`, last name `User A`, an email-format username, and the test primary email. Leave optional groups empty. Select **Activate later** and **Save**. Search for A in **People** and record the status. Expect **Staged**.
-2. Repeat with last name `User B` and a different username and inbox address. Select **Activate now**, keep **I will set password** clear if offered, and **Save**. Check **People** and B's inbox before the first sign-in. In a separate user session, complete the offered setup and any required enrollment.
-3. Return to the **People** list and find A. Select **Activate** in the **Status** column, then **Activate User** in the dialog. Check the test inbox, complete the offered setup, then sign in separately as A. If a message is missing, check the address on the user record, spam, and any resend action appropriate to the current status.
-4. For each user, record the status at creation, after activation starts where observable, and after successful sign-in. The exact intermediate status depends on the activation option and what the user must finish.
+![Activation dropdown with Activate now and Activate later](../../assets/images/manage-users/activation-choices.webp)
+
+Select **Activate later** for the staged account in this lab. Select **Activate now** for the user who should begin setup immediately.
+
+1. Open **Directory → People → Add Person**. Use the default **User** type where shown. Enter first name `Lab`, last name `User A`, a unique email-format username, and the primary email of a test inbox you control. Leave optional groups empty.
+2. Open **Activation**, select **Activate later**, and select **Save**. Find A by exact username in **People**. The account should show **Staged**.
+3. Select **Add Person** again. Enter last name `User B`, a different username, and another test inbox. Select **Activate now** and leave **I will set password** clear if offered. Save and check B’s inbox.
+4. Use B’s separate browser session to complete the offered setup and any required enrollment. Sign in as B and verify the account in **People**.
+5. In **People**, find A and select **Activate** in the **Status** column. Confirm **Activate User**. Check A’s test inbox, finish the offered setup, and sign in using A’s separate browser session. If the message is missing, check the saved address and spam before using an available resend action.
+6. Compare the two users’ statuses at creation, when activation started if you observed it, and after successful sign-in. The intermediate status depends on which setup steps the user still needs to finish.
 
 **Pass check.** Both users can sign in and you can explain which account needed an extra admin action to start activation. Keep A and B for the next labs.
 

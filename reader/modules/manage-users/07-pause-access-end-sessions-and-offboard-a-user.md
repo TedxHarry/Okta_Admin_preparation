@@ -19,6 +19,10 @@
 
     ## Sign out the user and check the scope
 
+    ![User More Actions menu with Reset Authenticators, Clear User Sessions, Suspend, and Deactivate](../../assets/images/manage-users/user-actions.webp)
+
+    These controls are in **Directory → People → user → More Actions**. Availability depends on the account state and your permissions.
+
     Open **Directory → People → user → More Actions → Clear User Sessions**. Okta documents this option for active users and notes that it can be absent during a password reset or just after reactivation. Read the confirmation dialog for the scope your org offers. **OAuth and OpenID Connect tokens** are credentials that connected apps can use to access resources or renew access. Token revocation, ending an Okta browser session, and ending a session maintained by a connected app each have their own evidence.
 
     Where **Universal Logout** is available, the dialog offers an option to include logout-enabled apps and Okta API tokens. Universal Logout is Okta's mechanism for requesting sign-out from supported, configured apps. If you need an existing session at a particular app to end, verify at that app. A fresh Okta sign-in prompt proves the old Okta session ended. [Okta · Clear a user session](https://support.okta.com/help/s/article/how-to-clear-user-session) · [Okta · Configure Universal Logout](https://help.okta.com/en-us/content/topics/apps/universal-logout-amfa.htm)

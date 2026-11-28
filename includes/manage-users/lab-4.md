@@ -2,8 +2,20 @@
 
 Use an isolated Okta Identity Engine lab org, an admin who can edit profiles and the profile schema, and test users A and B from [Lab 2](hands-on-labs.md#lab-2). The connected extension requires access to a supported test integration. See the [module lab setup](hands-on-labs.md#before-you-start) for shared prerequisites and test data.
 
-1. Open **Directory → Profile Editor → Okta**. For the default user type from Lab 2, open **Okta User (default) → Profile**, or click **User (default)** if there is no Profile button. Select **Add Attribute**. Enter **Data type** `string`, **Display name** `Lab Cost Center`, and **Variable name** `m1LabCostCenter`. Leave **Attribute required** clear and save. If the field already exists from a previous run, verify its definition and reuse it.
-2. In **Directory → People → user A → Profile → Edit**, set **Lab Cost Center** to `FIN-0042` and **Save**. Leave B's field unset. Reopen both profiles and record the field definition, the two values, and the profile source shown for each test account. The zeros in the numeric portion belong to the text value.
+![Add Attribute button on the Okta user schema](../../assets/images/manage-users/profile-schema.webp)
+
+**Directory → Profile Editor → User (default) → Add Attribute** defines a field for profiles of that type.
+
+1. Open **Directory → Profile Editor → Okta**. Select **User (default)** or open **Profile** beside the default Okta user type. Select **Add Attribute**.
+    - **Data type:** `string`
+    - **Display name:** `Lab Cost Center`
+    - **Variable name:** `m1LabCostCenter`
+    - Leave **Attribute required** clear and save. Reopen the schema and verify the field definition. If it already exists from a lab run, verify these settings before reusing it.
+2. In **Directory → People → A → Profile → Edit**, set **Lab Cost Center** to `FIN-0042` and save. Leave B’s field unset.
+
+    ![User Profile tab showing Attributes and Edit](../../assets/images/manage-users/profile-edit.webp)
+
+    Reopen both profiles. The field should appear on both users because they share the default schema. Only A should have `FIN-0042`. Record the profile source shown for each user.
 3. Work this sourcing case before reading the next step. A linked HR app ranks above a linked directory. The HR app supplies the user's profile but has no inbound mapping for the optional cost-center field. The directory has that field populated. Predict what Okta shows while the field inherits the primary profile source.
 4. Check your prediction. With the primary source unmapped for the inherited field, Okta documents a null value. Inspect **Directory → Profile Editor → Mappings → App to Okta User** and the field's source priority before changing the user record.
 

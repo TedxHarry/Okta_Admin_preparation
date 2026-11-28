@@ -9,11 +9,16 @@ Use an Okta Identity Engine lab org, two active test users whose sign-ins you co
 
 ### Assign, trace, and remove access
 
-1. Open the bookmark's **Assignments → Assign → Assign to People**. Find A and choose **Assign**, then finish the dialog. Repeat with **Assign to Groups** for Readers and Reviewers. Leave B without an individual assignment. Verify both groups in the **Groups** filter.
-2. Open each user's **Applications** tab and inspect how the bookmark is assigned. Compare the app's **People/Users** and **Groups** filters with user B's group memberships. Sign in as each test user and confirm the bookmark appears and opens the URL.
-3. Open **Directory → Groups → LAB-Bookmark-Readers**. Use the remove control on B's row under **People** and confirm. Before refreshing the dashboard, predict whether the tile should stay. It should remain because **Reviewers** still grants the bookmark. Verify that user B is still assigned and can see the tile.
-4. Remove user B from **Reviewers**. Verify that user B loses the assignment and the tile in a fresh session. Verify that user A still has the individual assignment.
-5. Back in the app's **Assignments** tab, find A under **People** or **Users** and select **X** on A's assignment. Confirm the removal. Verify that neither user appears as assigned and neither sees the bookmark. The two groups can still appear as assigned because removing a member does not unassign the group itself.
+![Assigned Applications panel with the Assign Applications button](../../assets/images/manage-users/assigned-apps.webp)
+
+Open **Directory → People → user → Applications** to see what this user receives. To trace a grant through a group, check the app’s **Assignments** as well.
+
+1. Open the bookmark from **Applications and Resources → Applications → LAB-Manage-Users-Bookmark**. Select **Assignments → Assign → Assign to People**, find A, select **Assign**, and complete the dialog.
+2. On the same app, open **Assignments → Assign → Assign to Groups**. Assign Readers and Reviewers, then select **Done**. Check **Assignments → Groups** for both groups. Leave B without an individual assignment.
+3. Open each user's **Applications** tab and inspect how the bookmark is assigned. Compare the app's **People/Users** and **Groups** filters with user B's group memberships. Sign in as each test user and confirm the bookmark appears and opens the URL.
+4. Open **Directory → Groups → LAB-Bookmark-Readers**. Use the remove control on B's row under **People** and confirm. Before refreshing the dashboard, predict whether the tile should stay. It should remain because **Reviewers** still grants the bookmark. Verify that user B is still assigned and can see the tile.
+5. Remove user B from **Reviewers**. Verify that user B loses the assignment and the tile in a fresh session. Verify that user A still has the individual assignment.
+6. Back in the app's **Assignments** tab, find A under **People** or **Users** and select **X** on A's assignment. Confirm the removal. Verify that neither user appears as assigned and neither sees the bookmark. The two groups can still appear as assigned because removing a member does not unassign the group itself.
 
 | Lab state | User A | User B |
 | --- | --- | --- |

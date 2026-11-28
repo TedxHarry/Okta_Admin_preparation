@@ -18,6 +18,10 @@
 
     ## Two CSV imports with different purposes
 
+    ![Import Users from CSV dialog with template link, Browse, Upload CSV, and Next](../../assets/images/manage-users/csv-import.webp)
+
+    Use **this template**, select a file with **Browse**, and start validation with **Upload CSV**. Select **Next** after the correct file passes validation.
+
     A **CSV** is a text file organized into rows and columns. The first row names the columns, and each subsequent row describes one user. Start from the template for the screen you’re using. That tells you which fields Okta expects and saves you from guessing their names.
 
     ### Add or update accounts from People

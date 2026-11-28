@@ -18,6 +18,10 @@
 
     ## Find the record before diagnosing it
 
+    ![People page with Add person, Reset passwords, More actions, and username search](../../assets/images/manage-users/people-toolbar.webp)
+
+    Open **Directory → People**. Use the search box for a single account and **Advanced search** to narrow the list.
+
     If a menu, action, or user is missing, first confirm the test org, clear status filters, and check the administrator role and its scope. A scoped Help Desk Admin can view and perform supported recovery tasks for users in scope. Creating users, suspending them, and assigning apps need different permissions. [Okta · Help desk administrators](https://help.okta.com/oie/en-us/content/topics/security/administrators-help-desk-admin.htm)
 
     Start in **Directory → People**. You can filter the list by status. You can also search from the Admin Console search bar using the username or email address. If the user doesn’t appear, confirm the org you’re in, clear any status filter, and check what your admin role allows you to see. An **admin role** gives an administrator permission to perform certain actions or view certain records. For example, an administrator who manages only specific groups can see users in those groups. [Okta · Manage users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-people.htm)

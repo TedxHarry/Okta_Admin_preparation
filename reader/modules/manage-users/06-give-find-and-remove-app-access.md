@@ -10,6 +10,10 @@
 
     ## Find where the access comes from
 
+    ![User record tabs for Applications, Groups, and Profile](../../assets/images/manage-users/user-tabs.webp)
+
+    Use **Profile** for account values, **Groups** for memberships, and **Applications** for app assignments.
+
     Start with the view that matches the question. Use both sides when you need to explain an unexpected result.
 
     | Question | Where to look | What to record |

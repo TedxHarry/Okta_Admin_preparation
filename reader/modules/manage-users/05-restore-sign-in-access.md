@@ -28,6 +28,10 @@
 
     ## Reset an individual password
 
+    ![Reset password dialog with email reset, temporary password, and sign-out choices](../../assets/images/manage-users/reset-choices.webp)
+
+    Open the intended user and select **Reset or Remove password**. Use the email option for a user who controls the test inbox.
+
     From **Directory → People**, open the user and choose the password action. The Identity Engine guide calls the control **Reset or Remove password**. Choose a reset method based on what the user can access and what you want them to do next.
 
     | Reset choice | What the user does next |

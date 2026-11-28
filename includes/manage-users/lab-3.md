@@ -2,10 +2,15 @@
 
 Use an isolated Okta Identity Engine lab org with the People CSV import action and an admin who can import users. The connected extension also requires a supported test integration and access to its source. See the [module lab setup](hands-on-labs.md#before-you-start) for shared prerequisites and test data.
 
-1. Open **Directory → People → More Actions → Import users from CSV**. Download the org template from that workflow if offered. Keep its header row, add exactly one test row, and save it as a CSV. Use first name `Lab`, last name `CSV User`, a fresh email-format username, and a test inbox you control. Complete any additional fields marked required in your org.
-2. First upload a separate copy with the username missing. Record the validation result and stop before importing that copy. Then choose **Upload CSV** for the corrected file. Read the validation result and select **Next** after it succeeds.
-3. Leave **Automatically activate new users** off and submit the valid import. Review the result, find the exact username in **People**, and compare its profile and status with your input. Expect the account to require activation before the user can sign in. Use Lab 2's activation procedure if you want the user to sign in later.
-4. Compare two simulated source records against user A from [Lab 2](hands-on-labs.md#lab-2). In the first, a unique employee identifier matches A and the last name changed. In the second, only the display name matches. Explain which record you would link under an exact, mapped employee-ID match rule, and what evidence you would check before confirming the second record.
+![Import Users from CSV dialog with template link, Browse, Upload CSV, and Next](../../assets/images/manage-users/csv-import.webp)
+
+Use **this template**, select a file with **Browse**, and start validation with **Upload CSV**. Select **Next** after the correct file passes validation.
+
+1. In **Directory → People → More Actions → Import users from CSV**, select **this template** if offered. Keep the header row. Add one test row with first name `Lab`, last name `CSV User`, a fresh email-format username, and an inbox you control. Fill any additional required columns and save the file as CSV.
+2. Copy the file and empty the username cell in the copy. Use **Browse → Upload CSV** on the incomplete copy. Read the validation message and stop before importing this copy.
+3. Use **Browse → Upload CSV** for the corrected file. After validation succeeds, select **Next**.
+4. Leave **Automatically activate new users** off and submit the valid import. Search **People** by the exact username. Confirm one account exists with the expected profile values and that it still requires activation. Use Lab 2 later if you want to activate it.
+5. Compare two simulated source records with user A from [Lab 2](hands-on-labs.md#lab-2). One has A’s unique employee ID and a changed last name. The other matches only on display name. An exact, mapped employee-ID rule can propose the first as a match. Compare source identifiers and the intended Okta record before confirming the second.
 
 **Connected extension.** With a supported lab integration, open its **Provisioning → To Okta** settings and review matching and confirmation. Disable automatic confirmation for the exercise if available and safe in the isolated org. Stage an existing match and a new user in the source, run **Import → Import Now**, and compare the proposed results before confirming only the intended records. Record source and Okta identifiers and the outcome. For **Just-in-Time (JIT)**, use a separate eligible user in a configured test directory or identity provider. Check that the account is absent from Okta, perform first sign-in through that source, then verify the new record and its source. Those paths require external systems. The People CSV exercise demonstrates importing from a file.
 

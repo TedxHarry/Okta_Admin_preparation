@@ -16,6 +16,10 @@ Use the **Connected systems** tab for directory import and matching, first-sign-
 
 === "1. Onboard and find users"
 
+    ![Advanced search filter with Choose field, comparison, and Value](../../assets/images/manage-users/advanced-search.webp)
+
+    Select the field first. The field determines which comparisons and values you can use. Clear the filter after the search test.
+
     1. Open **Directory → People → Add Person**. Choose **Okta User (default)** if prompted. Enter A's name, unique username, and test email. Select **Activate later → Save**. Find A in **People** and verify the status is **Staged**.
     2. Open **Add Person** again. Enter B's name and a different username and inbox. Select **Activate now → Save**. Check B's inbox and finish any account and authenticator setup in the test-user browser. Sign in as B and check **People** for **Active**.
     3. Find A in **People** and select **Activate**. Confirm the activation, then open A's test inbox and finish the offered setup. Sign in as A and verify **Active**. If the email is missing, check the saved email address and spam folder before using any available resend action.
@@ -27,10 +31,14 @@ Use the **Connected systems** tab for directory import and matching, first-sign-
 
 === "2. Update profiles and export"
 
+    ![User Accounts report heading with Edit Filters and Export buttons](../../assets/images/manage-users/user-accounts-report.webp)
+
+    Set **Edit Filters** to the test user before selecting **Export**. Okta’s documentation calls this **CSV Export**.
+
     1. Open **Directory → Profile Editor → Okta User (default) → Profile → Add Attribute**. Set **Data type** to **string**, **Display name** to **Project Cost Center**, and **Variable name** to `m1ProjectCostCenter`. Leave it optional and save.
     2. Open **Directory → People → A → Profile → Edit**, set **Project Cost Center** to `FIN-0042`, and save. Open B's profile and confirm the field exists there with an empty value. Both users share the same profile schema. Only A received a value.
     3. Edit A's profile again and change the value to `OPS-0042`. Save and reopen A's profile to confirm the new value. If the field is available under **People → Choose field**, filter for `OPS-0042` and verify A appears.
-    4. Open **Reports → Reports → Entitlements and Access → User Accounts → Edit Filters**. Select **Okta username → Equals**, enter A's username, and choose **Apply → CSV Export**. Open the CSV locally and verify that A's username and status match **People**. If the report is unavailable, use an admin role listed in the linked report guide and retry.
+    4. Open **Reports → Reports → Entitlements and Access → User Accounts → Edit Filters**. Select **Okta username → Equals**, enter A's username, and choose **Apply**, then select **Export** (**CSV Export** in some views). Open the CSV locally and verify that A's username and status match **People**. If the report is unavailable, use an admin role listed in the linked report guide and retry.
     5. For a source-owned field, open **Directory → Profile Editor**, inspect the attribute's **Source priority**, then open the source integration's **Mappings → App to Okta User**. If the field inherits the primary profile source and that source has no mapping, expect a null value even if a lower-priority directory has data. Use the **Connected systems** tab to verify an actual source update.
 
     [Map profile attributes](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-map-profile-attribute.htm) · [User Accounts report](https://help.okta.com/oie/en-us/Content/topics/reports/access/user-account-report.htm)
@@ -47,6 +55,10 @@ Use the **Connected systems** tab for directory import and matching, first-sign-
     [Create a bookmark](https://help.okta.com/oie/en-us/content/topics/apps/apps-create-bookmark.htm) · [Manage application assignments](https://help.okta.com/oie/en-us/Content/Topics/Apps/apps-manage-assignments.htm)
 
 === "4. Work recovery tickets"
+
+    ![Reset password dialog with email reset, temporary password, and sign-out choices](../../assets/images/manage-users/reset-choices.webp)
+
+    Open the intended user and select **Reset or Remove password**. Use the email option for a user who controls the test inbox.
 
     1. **Forgotten password.** Open **Directory → People → A → Reset or Remove password** and choose the email reset option. Open the link in A's controlled inbox, set a new password, then sign in from a fresh test session. A should reach the dashboard.
     2. **Locked account.** Check the effective password policy's lockout threshold first. If your disposable org permits a controlled test, use B to reproduce the lockout. Verify **Locked out** under **People**, then choose **B → More Actions → Unlock Account**. Sign in with B's original password. If you cannot reproduce the status, continue with A's and C's recovery exercises.
@@ -70,6 +82,10 @@ Use the **Connected systems** tab for directory import and matching, first-sign-
     [Reset a password](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-reset-individual.htm) · [Unlock a user](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-unlock-individual.htm) · [Reset authenticators](https://help.okta.com/oie/en-us/content/topics/security/mfa/mfa-reset-users.htm) · [Help desk administrators](https://help.okta.com/oie/en-us/content/Topics/security/administrators-help-desk-admin.htm)
 
 === "5. Pause, offboard, and restore"
+
+    ![User More Actions menu with Reset Authenticators, Clear User Sessions, Suspend, and Deactivate](../../assets/images/manage-users/user-actions.webp)
+
+    These controls are in **Directory → People → user → More Actions**. Availability depends on the account state and your permissions.
 
     1. Sign in as A in the test browser and open the dashboard. In the admin browser, open **Directory → People → A → More Actions → Clear User Sessions** and confirm the Okta session action. Reload the dashboard in A's browser. Expect a sign-in prompt. Sign in again and verify the training tile remains.
     2. Open **A → More Actions → Suspend** and confirm. Check for **Suspended** and verify that a fresh sign-in fails while A's app assignment remains. From the **Suspended** list, open A and click **Activate**. Test a fresh sign-in and verify the tile returns.

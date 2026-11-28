@@ -4,9 +4,13 @@ Use an Okta Identity Engine lab org, an administrator who can manage test-user l
 
 ### 1. End a session and compare suspension
 
+![User More Actions menu with Reset Authenticators, Clear User Sessions, Suspend, and Deactivate](../../assets/images/manage-users/user-actions.webp)
+
+These controls are in **Directory → People → user → More Actions**. Availability depends on the account state and your permissions.
+
 1. **Establish a baseline.** Create and activate a new disposable user using [Lab 2](hands-on-labs.md#lab-2). Open **Applications and Resources → Applications → LAB-Manage-Users-Bookmark → Assignments → Assign → Assign to People**, select the user, and finish the assignment. In the test-user browser, sign in and find the tile. In the admin browser, record the account status, the **Everyone** membership, and the individual assignment.
-2. **End the session.** In **Directory → People**, open the test user's record and select **More Actions → Clear User Sessions** and confirm the Okta session action. Revisit the protected dashboard in the test browser. Expect to be prompted to sign in again. Complete a fresh sign-in and verify the bookmark still appears. If the action is unavailable, check whether the user's status or recent activation explains it and record the limitation.
-3. **Suspend and test again.** On the test user, select **More Actions → Suspend**. Confirm the status and revisit the dashboard. Try a fresh sign-in. It should be blocked. In the admin browser, verify that the group membership and individual assignment remain.
+2. **End the session.** Open the test user in **Directory → People → More Actions → Clear User Sessions**. Confirm the Okta session action. Use the test user’s browser to revisit the protected dashboard. It should ask the user to sign in again. After signing in, verify the bookmark still appears. If the action is unavailable, check the user’s status and your admin permissions.
+3. **Suspend and test again.** From the same account’s **More Actions**, select **Suspend** and confirm. In **People**, verify **Suspended**. Try a fresh sign-in as the test user. It should fail. Back in the admin session, open **Groups** and **Applications**. The existing membership and individual assignment should still be listed.
 4. **Lift the suspension.** Open the same user from the **Suspended** filter and select **Activate**. Check a fresh sign-in and verify the existing bookmark assignment still works.
 
 ### 2. Deactivate, reactivate, and verify

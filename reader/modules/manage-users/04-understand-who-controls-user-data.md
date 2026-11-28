@@ -17,6 +17,10 @@
 
     ## How Okta chooses the profile source
 
+    ![Profile Sources screen showing that no external profile source is configured](../../assets/images/manage-users/profile-sources.webp)
+
+    If **Directory → Profile Sources** shows this message, you can still work with native Okta profiles. Use the simulated source comparison until you have a supported connection.
+
     If the user has no applicable external profile source, Okta supplies its own profile. To let an external app supply it, the app must support profile sourcing. In a supported app’s **Provisioning → To Okta → Profile & Lifecycle Sourcing**, look for **Allow [app] to source Okta users**. After enabling it, the integration can appear under **Directory → Profile Sources**. A newly added source starts at the bottom of that priority list. [Okta · Make an app the profile source](https://help.okta.com/oie/en-us/Content/Topics/users-groups-profiles/usgp-app-profile-source.htm) · [Okta · Prioritize profile sources](https://help.okta.com/oie/en-us/Content/topics/users-groups-profiles/usgp-prioritize-profile-source.htm)
 
     Read the order for the person you’re investigating. Suppose the HR integration is listed above AD. A user linked to both can use HR as their primary profile source. A user linked only to AD can still be sourced by AD. The priority list determines which applicable integration wins for each person. When you move a source up or down, check which other users have accounts linked to both sources before making that change. [Okta · Profile sourcing](https://help.okta.com/oie/en-us/Content/Topics/users-groups-profiles/usgp-about-profile-sourcing.htm) · [Okta · Prioritize profile sources](https://help.okta.com/oie/en-us/Content/topics/users-groups-profiles/usgp-prioritize-profile-source.htm)

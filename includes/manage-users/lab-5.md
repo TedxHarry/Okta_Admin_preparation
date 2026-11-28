@@ -2,7 +2,13 @@
 
 Use an isolated Okta Identity Engine lab org and test user A from [Lab 2](hands-on-labs.md#lab-2). Keep your admin session and the test-user session separate. See the [module lab setup](hands-on-labs.md#before-you-start) for shared prerequisites and test data.
 
-1. Confirm user A can sign in, that the mailbox works, and that you have independent admin access. Open A in **Directory → People**. Use the individual **Reset or Remove password** action and choose the email reset option. Complete the reset from the test inbox, then verify a fresh sign-in.
+![Reset password dialog with email reset, temporary password, and sign-out choices](../../assets/images/manage-users/reset-choices.webp)
+
+Open the intended user and select **Reset or Remove password**. Use the email option for a user who controls the test inbox.
+
+1. Confirm that A can sign in, that A’s test inbox works, and that you have a separate admin session. Open A in **Directory → People → Reset or Remove password**.
+    - Verify the intended test user in the dialog title. Choose **Send a reset password email** and review the session options. Submit the reset for A.
+    - In A’s test inbox, open the link and set a new password. Start a fresh session as A and verify that the new password works.
 2. If your test password policy permits a controlled lockout, read the threshold and any auto-unlock interval first. Use only user A. When the record shows **Locked out**, choose **More Actions → Unlock Account**. Verify a fresh sign-in with A's valid password. If a lockout cannot be reproduced under the lab policy, read the available status and select the proper action in the scenario below.
 3. If you have a supported spare device or authenticator and can complete re-enrollment, open **More Actions → Reset Authenticators**. Select only the practice authenticator, then sign in as A and re-enroll as required by policy. Keep a usable enrollment or supported recovery route available before exercising this branch.
 4. Under **Reports → System Log**, filter to the test user's timeframe and find the recovery action and the later sign-in attempt. Record each outcome. A successful admin action and the user's successful new sign-in answer different questions.

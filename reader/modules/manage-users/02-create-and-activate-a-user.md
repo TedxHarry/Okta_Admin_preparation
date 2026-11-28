@@ -6,6 +6,10 @@
 
     ## What you enter in Add Person
 
+    ![Blank Add Person form with user type, contact fields, groups, and activation settings](../../assets/images/manage-users/add-person.webp)
+
+    Check **Username** and **Primary email** before saving. The activation choice determines whether setup starts now or waits for an administrator.
+
     In the Admin Console, **Directory → People → Add Person** is where an administrator creates a user manually. Manual creation is a good fit when an admin needs to create an individual account directly in Okta. When an external system already holds the records you want to bring in, import and first-sign-in provisioning are other paths. Those are covered in Lesson 3. [Okta · Add users manually](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-add-users.htm) · [Okta · Import users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-import-users-main.htm)
 
     | What you choose or enter | What it controls |
