@@ -2,6 +2,8 @@
 
 === "Theory"
 
+    **Boot camp goal.** Locate the system that owns an imported group, verify scope and synchronization, and explain why nested AD membership may appear flat in Okta.
+
     You find two groups named Travel in Okta. One came from Active Directory and the other from Microsoft Office 365. Before changing membership, identify the exact record, its source integration, and which record supplies the app assignment. Two imports can represent the same business group without producing the same Okta group record.
 
     ### Identify the owner of the membership
@@ -61,6 +63,14 @@
     | An LDAP group is missing | Check the search base, object filter, membership attribute, and the result of **Test Configuration**. |
     | Two groups have the same name | Compare the Okta IDs, integration sources, and assignment dependencies. |
     | Disabling an app’s group import is blocked | Inspect group policy rules, mappings, and app assignments. Verify removal after the next import. |
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] Identify which system owns the membership of an imported group, rather than editing a same-named native group.
+    - [ ] Trace a supported AD parent-child membership to each applicable imported Okta group.
+    - [ ] Explain the difference between a missing source object, an out-of-scope import, and a missing app assignment.
 
 === "Quiz"
 

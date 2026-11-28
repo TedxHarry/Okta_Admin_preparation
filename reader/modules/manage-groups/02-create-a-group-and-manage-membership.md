@@ -2,6 +2,8 @@
 
 === "Theory"
 
+    **Boot camp goal.** Create a clearly named native group, make a controlled membership change, and verify the audit trail without changing another group's access. **Evidence:** group profile, user/group views, and matching System Log event.
+
     A new Finance analyst needs access for a project. Before anyone assigns an app, you need a group with a clear purpose and an accurate member list. In [Lesson 1](01-identify-the-group-and-its-owner.md), you learned to identify the group and its source. Now you will create two Okta groups and show exactly what changes when you remove one membership.
 
     ## Create a group with a purpose you can explain
@@ -66,6 +68,14 @@
     | Diagnose an unexpected removal | Inspect membership origin and the rule's exclusion list. If an app is involved, check for additional assignment paths. |
 
     **Exam focus.** Group creation and membership are foundational to the custom app integration use case. Be able to create the intended group, prove the individual membership, and explain where you would look for app assignment or rule-based changes. [Okta Administrator Performance Exam Study Guide](https://certification.okta.com/page/administrator-performance-exam-study-guide)
+
+    ## Mastery checkpoint
+
+    Before moving to the next lesson, work these out without looking at the worked answers:
+
+    - [ ] Create a disposable group and explain what its name and description tell a later administrator.
+    - [ ] Remove one user from that group and confirm a second group is unchanged. Record the exact group and user IDs.
+    - [ ] If a rule originally added a member, explain what a manual removal can do to the rule's exclusion list.
 
 === "Quiz"
 
