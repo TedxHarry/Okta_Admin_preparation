@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How do you find where a SAML sign-in failed?
+
+    A failed SAML sign-in can occur before Okta sends a response, during the SP's validation of the response, or after successful SSO when the app cannot match the account or required attributes. Each failure belongs to a different stage.
+
+    Suppose the browser reaches the SP and displays an audience mismatch. Changing the user's password is unlikely to help. Compare the SP's expected entity ID with the audience in the SAML response.
+
+    ### Follow the logical flow
+
+    1. Record the exact user, application, and fresh sign-in time.
+    2. Check Okta assignment, account status, authentication policy, and System Log.
+    3. If Okta issued a SAML response, inspect its issuer, audience, destination, signature, and user identifier.
+    4. Read the receiving application's error and account-matching result.
+    5. Correct the earliest demonstrated mismatch and repeat a clean sign-in test.
+
+    **Before the lab:** Predict the result at both ends of the exchange. Then verify what Okta sent and what the receiving application accepted.
+
     A user says, “SSO is broken.” **Single sign-on (SSO)** lets an app rely on a user's sign-in through an identity provider such as Okta. Start by finding the last thing that worked. Did Okta let the user launch the integration? Did the browser deliver a SAML response? Did the service provider accept it? Did the app match the expected account and read the required attributes? Each answer tells you which configuration to inspect next.
 
     ## Use three sources of evidence
@@ -68,3 +84,10 @@
         **2. Diagnose a trust error from evidence.** For a practice exercise with no trust-setting changes, take the values from the successful trace and work through this case. The SP reports an audience mismatch, but the response was posted to the correct ACS. Identify which XML element and which SP setting you would compare. Then explain which evidence would change your diagnosis if the error instead named the signing certificate.
 
         **3. Demonstrate a clean retest.** Start from a fresh user session. Show the user's assigned path, the expected assertion attribute, and successful sign-in and attribute handling at the SP. Describe how you would distinguish an Okta sign-in failure, an SP trust failure, and a successful sign-in with missing app data using only the evidence you collected.
+
+    ### Lesson completion checklist
+
+    - [ ] Tell an Okta-side authentication failure from an SP trust failure.
+    - [ ] Match common SAML errors to the exact configuration value involved.
+    - [ ] Verify the receiver's successful session and expected attributes after repair.
+
