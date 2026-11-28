@@ -4,6 +4,10 @@ Import a disposable group, change its membership at the source, and verify the s
 
 ### Choose a live connection
 
+![Directory Integrations offering Add Active Directory, Add LDAP Directory, and Add LDAP Interface when no source is connected](../../assets/images/manage-groups/directory-options.webp)
+
+Open **Directory → Directory Integrations** for the AD path. If the page says **No directories added** and you have no test AD domain connected, work through [the sample import records](#lab-7-import-records).
+
 Use an isolated Okta Identity Engine org and an admin with access to the integration and groups. You also need permission to create a test group and change its members in the source. Choose one of these paths.
 
 | Path | Prerequisites |
@@ -20,7 +24,10 @@ Label the test users **Initial member** and **New member** in your notes. Use di
 2. In Okta, open the matching integration and check the import settings:
     - **AD:** Go to **Directory → Directory Integrations → Active Directory → Provisioning → Integration**. Confirm the test group OU is in **Group OUs connected to Okta** and that both users are in scope. If you are setting up the disposable integration, select the test OU and save before importing.
     - **App:** Go to **Applications and Resources → Applications → your test app → Provisioning → Integration → Edit**. Confirm **Import Groups** is selected and save if you enabled it.
-3. From that integration’s **Import** tab, select **Import Now** if available. Use a full import for the AD baseline in the isolated test domain. For an app, follow the connector’s supported import options or wait for its scheduled run. If Okta asks you to confirm users, review the proposed links and confirm only the intended test records.
+3. Run the import from that same integration.
+    - Open **Import → Import Now** if available. Select **Full import** for the isolated AD baseline. For an app, choose the connector’s supported import option or wait for the next scheduled run.
+    - Wait for the run to complete. If Okta prompts you to confirm users, open the proposed matches and verify each test identity before confirming it.
+    - Open **Directory → Groups → All** after the run. Use the source column to distinguish the imported group from any native group with the same name.
 4. In **Directory → Groups → All**, find `Lab-GR7-Travel` by name and source. Record the Okta group ID, source, run time, and whether the summary or designated-admin email reports the group change. Open the member list and confirm it contains the Initial member and excludes the New member.
 
 [AD group import setup](https://help.okta.com/oie/en-us/content/topics/directory/ad-agent-import-groups.htm) · [Run an AD import](https://help.okta.com/oie/en-us/content/topics/directory/ad-agent-import-users-on-demand.htm) · [Review app group imports](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-review-group-imports.htm)

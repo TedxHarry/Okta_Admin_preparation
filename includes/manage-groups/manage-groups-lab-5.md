@@ -24,8 +24,14 @@ Use an Okta Identity Engine test org and sign in to the Admin Console as a Super
 
 ### 2. Change the rule and compare the membership
 
+![Directory Groups Rules tab with Add Rule and the search field](../../assets/images/manage-groups/rules-tab.webp)
+
+Search for the full lab rule name. Open **Actions** on that rule’s row each time you change its state.
+
 1. On **Directory → Groups → Rules**, find `Lab-GR5-Department` and select **Actions → Deactivate**. Check that the previous match and manual member are still listed on the group.
-2. Select **Actions → Edit**. Change the Department value to `Lab-GR5-Revised`. Preview all three users. Expect only the new match to meet the revised condition. Save and select **Actions → Activate**.
+2. Back on **Rules**, confirm the rule is **Inactive**. Select **Actions → Edit**. Change Department to `Lab-GR5-Revised`.
+    - Preview all three users. Only **New match** should meet the revised condition.
+    - Select **Save**. Find the same rule in the list and select **Actions → Activate**. Confirm the action if prompted.
 3. Refresh the target group’s member list after processing. Record the actual result against the expected one below. If the membership differs, confirm the group and rule names, exact profile values, account statuses, and the rule’s active state before making another change.
 
 | Checkpoint | Previous match | New match | Manual member |
@@ -42,6 +48,10 @@ Use an Okta Identity Engine test org and sign in to the Admin Console as a Super
 4. Check the group again. Confirm the new match returns under the rule, the previous match is still absent, and the manual member is still present.
 
 ### 4. Verify the evidence in System Log
+
+![System Log Search box populated with a generic group membership removal query](../../assets/images/manage-groups/system-log-filter.webp)
+
+Paste each query into **Search** and press Enter. Keep the time range set to your lab run.
 
 1. Go to **Reports → System Log**. Set the time range to cover this lab. Use this filter for the rule edit, then repeat it with `policy.rule.activate` and `policy.rule.deactivate`. Open a matching event for `Lab-GR5-Department` and note the actor, target, and time.
 

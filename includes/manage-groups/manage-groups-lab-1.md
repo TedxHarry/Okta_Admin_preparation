@@ -11,12 +11,22 @@ Use an Okta Identity Engine lab org. You need an account that can view the targe
 ### 1. Set up a member and a control
 
 1. If you need new users, choose **Directory → People → Add Person**. Create two users with distinct email-format usernames and inboxes you control, select **Activate now**, and complete any setup prompts. Sign in once as each before testing. Keep B out of the test group and give B no direct assignment to the test bookmark.
-2. Go to **Directory → Groups → Add Group**. Enter `LAB-M2-Finance-Access` and the description `Module 2 test group for source and assignment checks`, then save. Open the group, choose **Assign people**, and assign A only. Check the group's **People** list before proceeding.
-3. Go to **Applications and Resources → Applications → Browse App Catalog**, find **Bookmark App**, and choose **Add Integration**. Enter `LAB-M2-Finance-Bookmark` and `https://example.com/`, then choose **Done**. In the app's **Assignments → Assign → Assign to Groups**, select the test group and finish the assignment. Keep the icon visible on the dashboard.
+2. Go to **Directory → Groups → All → Add group**.
+    - In **Name**, enter `LAB-M2-Finance-Access`. In **Description**, enter `Module 2 test group for source and assignment checks`. Select **Save**.
+    - Open the group and stay on **People**. Select **Assign people**, search for A's exact username, and select **Assign** on A's row. Close the assignment dialog.
+    - Refresh **People**. A should appear and B should be absent.
+3. Go to **Applications and Resources → Applications → Browse App Catalog**.
+    - Search for **Bookmark App**. Open its catalog result and select **Add Integration**.
+    - Set the label to `LAB-M2-Finance-Bookmark` and the URL to `https://example.com/`. Select **Done** and keep the dashboard tile visible.
+    - On the bookmark, open **Assignments → Assign → Assign to Groups**. Search for `LAB-M2-Finance-Access`, select **Assign** for that group, complete the dialog, and select **Done**. Under **Assignments → Groups**, confirm that the group appears.
 
 If your role can only inspect, ask the lab admin to prepare the objects above. You can complete the search and evidence checks with the appropriate read permissions. [Okta · Add users manually](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-add-users.htm) · [Okta · Create a group](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-groups-create.htm) · [Okta · Manually assign people to a group](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-assign-group-people.htm) · [Okta · Create a bookmark](https://help.okta.com/oie/en-us/content/topics/apps/apps-create-bookmark.htm) · [Okta · Assign app integrations](https://help.okta.com/oie/en-us/Content/Topics/Apps/apps-assign-applications.htm)
 
 ### 2. Find the group and follow the access path
+
+![Groups page with the All and Rules tabs, group-name search, and Advanced search](../../assets/images/manage-groups/group-search.webp)
+
+Start on **All** to find group records. Use **Rules** to find the rules that populate groups.
 
 1. In **Directory → Groups**, search for `LAB-M2-Finance`. Locate the intended result. Try `Finance-Access` in the basic search and compare it with **Advanced Search → group name → Contains**. Clear any old filters and use the **Group source type** filter to confirm the group is native Okta.
 2. Open the group and record the group ID from the Admin Console URL in your lab notes. In **People**, find user A by exact username and verify B is absent. In **Directory → People**, open A and check **Groups** as a second view. If a group count is stale, inspect the member list.

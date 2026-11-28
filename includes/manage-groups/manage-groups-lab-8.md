@@ -20,13 +20,25 @@ Create the Okta groups in **Directory → Groups → All → Add group**. Use **
 
 ### 1. Assign and verify the first account
 
+Open the same disposable integration for each stage. The three tabs answer different questions.
+
+| Tab | Verify in the lab |
+| --- | --- |
+| **Provisioning** | Okta can create the user in the receiving app with **Create Users**. |
+| **Assignments** | The assignment group grants the app, and the expected user appears under **People**. |
+| **Push Groups** | The separate push group maps to the intended target group. Open the target app to verify its members. |
+
+If the integration does not expose **Provisioning** and **Push Groups**, use [the sample push records](#lab-8-push-records). A Bookmark App is suitable for the assignment lab.
+
 1. Open **Applications and Resources → Applications → your test app → Provisioning**. Check that provisioning is enabled and account creation is configured.
 2. In **Assignments → Assign → Assign to Groups**, assign the app to `Lab-GR8-App` only. Save and finish the dialog.
 3. In **Assignments → People**, confirm A has type **Group** and B is absent. In the target’s user list, verify A’s account using its username or ID. Keep this baseline so you can compare it with the group result.
 
 ### 2. Push a new group and fix a missing membership
 
-1. On the integration’s **Push Groups** tab, choose **Push Groups → Find groups by name**. Select `Lab-GR8-Push`. Choose **Create Group** if the connector offers a match action. Enable **Push group memberships immediately** and save.
+1. Open the integration’s **Push Groups** tab and select **Push Groups → Find groups by name**.
+    - Search for and select `Lab-GR8-Push`. If the connector offers **Match results and push action**, choose **Create Group** for this new target group.
+    - Select **Push group memberships immediately** and save. Confirm the mapping appears on **Push Groups**. Read its **Push Status** before opening the target app.
 2. Record the Push Status. In the target, locate the newly created group and record its ID. For connectors that process eligible members of a partially assigned group, A should appear and B should be absent. If the connector reports an error instead, record the status and check which account it could not resolve.
 3. Compare the group members in Okta with **Assignments → People** and the target account list. B is in the push group but lacks the app assignment and corresponding account.
 4. Add B to `Lab-GR8-App`. Verify B’s app assignment and target account first. From the push row, use **Push Now** once the target membership is safe to synchronize. Verify A and B appear in the target. If the row is in **Errors**, inspect the detail and retry after the account prerequisite is fixed.
@@ -37,7 +49,10 @@ Create the Okta groups in **Directory → Groups → All → Add group**. Use **
 ### 3. Link the existing group and compare unlink outcomes
 
 1. If your connector supports linking, create the empty `Lab-GR8-Existing` in the target and record its ID. In Okta, open **Push Groups → Refresh App Groups**. If your connector does not support linking, use cases 2–4 below to compare the expected results.
-2. Choose **Push Groups → Find groups by name**. Select `Lab-GR8-Link`, choose **Link Group** from **Match results and push action**, and select `Lab-GR8-Existing`. Review the mapping and save. If immediate synchronization was deferred, start the push from the saved row.
+2. Choose **Push Groups → Find groups by name** and select `Lab-GR8-Link`.
+    - Under **Match results and push action**, choose **Link Group**.
+    - Select the existing `Lab-GR8-Existing` group. Compare the name and target ID with your record before saving.
+    - Save the mapping. If you deferred synchronization, start the push from that saved row.
 3. Verify the linked target group still has its original ID and now includes A. Note whether the imported copy is visible separately in **Directory → Groups**. A cosmetic name difference is acceptable if you left automatic renaming disabled.
 4. On the linked row, open its status menu and choose **Unlink pushed group → Leave the group in the target app**. Verify it still exists by ID and the mapping is gone. Check whether the group is shown again as an imported group. Record the state of the source Okta group and its references.
 5. Compare that result with the new group you created in step 2. On the `Lab-GR8-Push` mapping only, choose **Unlink pushed group → Delete the group in the target app** if offered. Verify the target group is gone, the Okta source group remains, and A and B still have their app assignments.

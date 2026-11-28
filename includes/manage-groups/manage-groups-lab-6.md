@@ -4,6 +4,8 @@ Use two bookmarks to trace assignment paths. Then work through a profile compari
 
 ### Set up the test users, groups, and bookmarks
 
+![App Integration Catalog search results for Bookmark App](../../assets/images/manage-groups/bookmark-catalog.webp)
+
 Use an isolated Okta Identity Engine org with Super Admin access and three Active, disposable non-admin users who can sign in. Use separate browser profiles for the admin and test users. This lab has no dependency on earlier labs.
 
 1. Go to **Directory → Groups → All → Add group**. Create `Lab-GR6-East` and `Lab-GR6-West`. Open each group and use **Assign People** to set the memberships below.
@@ -21,8 +23,11 @@ Use an isolated Okta Identity Engine org with Super Admin access and three Activ
 
 ### 1. Assign one app to two groups and give East a second app
 
-1. Open **Applications and Resources → Applications → Lab-GR6-Travel → Assignments → Assign → Assign to Groups**. Assign East and West. Finish each dialog and click **Done**.
-2. Open **Directory → Groups → Lab-GR6-East → Manage Apps**. Verify Travel is assigned. Assign Docs, complete the dialog, and click **Done**.
+1. Open **Applications and Resources → Applications → Lab-GR6-Travel → Assignments**.
+    - Select **Assign → Assign to Groups**. Search for `Lab-GR6-East`, select **Assign** on the matching row, then complete the dialog for East.
+    - Search for `Lab-GR6-West` and repeat. Select **Done** after both groups have been assigned.
+    - Switch the **Assignments** filter to **Groups**. Confirm East and West are both listed before assigning Docs.
+2. Open **Directory → Groups → Lab-GR6-East → Manage Apps**. Travel should already be assigned. Find `Lab-GR6-Docs`, select **Assign**, finish the dialog, and select **Done**. In the Docs app, confirm East under **Assignments → Groups**.
 3. In each bookmark’s **Assignments** tab, filter by **Groups** to confirm its assigned groups, then by **People** to check which users have type **Group**. In the separate test browser, sign in as each user and compare the dashboard with this baseline.
 
     | Test user | Travel | Docs |

@@ -12,8 +12,12 @@ Create all four in **Directory → Groups → Add Group**. Begin with empty grou
 
 ### 1. Preview a Department rule
 
+![Basic Add Rule form with the IF condition, THEN target field, EXCEPT field, and Preview](../../assets/images/manage-groups/basic-attribute-rule.webp)
+
 1. In **Directory → People**, open A's **Profile → Edit**. Set **Department** to `Lab-M2-Finance` and save. Repeat for B with `Lab-M2-Operations`. Reopen both profiles and read the persisted values.
-2. Go to **Directory → Groups → Rules → Add Rule**. Name the rule `LAB-M2-By-Department`. Under **IF**, choose **Use basic condition** and select **Department** with the equality comparison. Enter `Lab-M2-Finance`.
+2. Go to **Directory → Groups → Rules → Add Rule**. Enter `LAB-M2-By-Department` in **Name**.
+    - Under **IF**, keep **Use basic condition**. Set the first picker to **User attribute**.
+    - In the attribute picker, choose **Department**. Change the comparison to **Equals** if needed. Enter `Lab-M2-Finance` in the value field.
 3. Under **Then Assign to**, select `LAB-M2-Dept-Target`. Leave **Except The following users** empty. In **Preview**, search for and select A, then B by exact username. Expect a match for A and a miss for B. If either fails, correct the input or rule and retry Preview.
 4. Save. On the **Rules** list, verify the rule is **Inactive**. Confirm the target remains empty. Open the rule's **Actions → Activate**, then confirm the action if prompted.
 5. Open `LAB-M2-Dept-Target → People`. Verify A appears and B does not. If the membership origin is displayed, confirm A was added by the test rule.
@@ -25,6 +29,10 @@ Create all four in **Directory → Groups → Add Group**. Begin with empty grou
 3. For an exclusion exercise, create a temporary duplicate condition in **Add Rule** and include A under **Except The following users**. Check what the screen shows in Preview. Cancel without saving this duplicate. The design goal is to exclude A from this proposed rule while A still meets its Department condition. Keep the original rule and its results intact.
 
 ### 3. Send one source membership to two targets
+
+![Basic Add Rule form in Group membership mode showing includes any of the following and the Assign to field](../../assets/images/manage-groups/basic-membership-rule.webp)
+
+Set **IF** to the source group you want Okta to check. Add both groups under **THEN → Assign to** so one match adds A to both.
 
 1. In `LAB-M2-Rule-Source → People`, choose **Assign people**, locate A, and finish the assignment. Leave B outside. Open both target groups and verify they are empty.
 2. From **Groups → Rules → Add Rule**, create `LAB-M2-Source-to-Two-Targets`. In **Use basic condition**, choose **Group membership** and select `LAB-M2-Rule-Source`. Under **Then Assign to**, add both `LAB-M2-Rule-Target-A` and `LAB-M2-Rule-Target-B`.

@@ -2,7 +2,9 @@
 
 [Start the end-to-end Manage Groups project](group-access-project.md){ .md-button .md-button--primary }
 
-Choose a lab to jump to its full instructions on this page. Work in a disposable Okta Identity Engine test org and use separate admin and test-user browser sessions.
+Choose a lab to jump to its full instructions on this page. Work in a disposable Okta Identity Engine test org and use separate admin and test-user browser sessions. The screenshots show the controls for each step. Use the lab names and values in the instructions.
+
+**Choose a practice path.** Start with Labs 1–6 for native groups, rules, and Bookmark App assignments. Lab 7 requires a connected directory or app for a live import. Lab 8 requires a supported provisioning connector. Lab 9 requires a working SAML or OIDC test app. If you lack a connection, use the sample records inside those labs.
 
 ## Choose a lab { #manage-groups-lab-grid }
 

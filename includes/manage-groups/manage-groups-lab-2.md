@@ -9,12 +9,19 @@ Use an isolated Okta Identity Engine lab org and an administrator who can create
 
 ### 1. Create the groups and edit the profile
 
-1. In **Directory → Groups**, search for each intended name. If a prior run already created a group, reuse it only after confirming it is disposable and has the expected starting state. Otherwise choose **Add Group**, enter the first name and description from the table, and **Save**. Repeat for the other group.
-2. Open each group. Confirm it is native Okta and starts without A or B. Record each group's exact name and ID. Keep these two lab groups free of apps, rules, policies, and admin roles for this exercise.
-3. Open **LAB-M2-Manual-Readers → Profile → Edit**. Set the description to `Lab 2 native group for one-member removal practice` and **Save**. Reopen **Profile**. Expect the new description and the same group ID.
-4. Compare the two groups' **People** views. The description edit should leave their membership as you found it in step 2.
+![Add group form with Name, optional Description, Save, and Cancel](../../assets/images/manage-groups/add-group.webp)
+
+1. Go to **Directory → Groups → All**. Search for each name from the table. Reuse a matching group only if it is disposable and has the expected starting state.
+2. Select **Add group**, enter the Readers name and description from the table, and select **Save**. Repeat for Reviewers.
+3. Open each group. Confirm it is native Okta and starts without A or B. Record the exact name and ID of each. Keep the lab groups free of apps, rules, policies, and admin roles.
+4. In **LAB-M2-Manual-Readers → Profile → Edit**, set **Description** to `Lab 2 native group for one-member removal practice`. Save and reopen **Profile**. The description should change and the group ID should stay the same.
+5. Open **People** in each group. A and B should still be absent after the description edit.
 
 ### 2. Add the same user to both groups
+
+![Group detail tabs with People, Applications, and Profile](../../assets/images/manage-groups/group-tabs.webp)
+
+Use **People** to change membership. Use **Profile** to change the group description.
 
 1. Open **LAB-M2-Manual-Readers** and choose **Assign people**. Search for A by exact username, select **Assign** on A's row, and finish the assignment dialog. Record the time and leave B unassigned.
 2. Repeat for **LAB-M2-Manual-Reviewers**. Wait for membership processing before verifying.
@@ -25,7 +32,13 @@ Use an isolated Okta Identity Engine lab org and an administrator who can create
 
 1. Open **LAB-M2-Manual-Readers → People**. Find A and select **Remove** for A's entry. If prompted, confirm the exact user and group.
 2. Reopen **People** in both groups and A's **Groups** tab. Compare the results to the table. If they differ, check for background processing, a rule-managed origin, or a second group with a similar name.
-3. Open **Reports → System Log**. Set the time range around the test and search `eventType eq "group.user_membership.remove"`. Open the event for A and Readers. Record the actor that performed the removal, the affected targets, and the outcome. Repeat with `eventType eq "group.user_membership.add"` if you want the before-and-after event trail.
+3. Go to **Reports → System Log**. Set **From** and **To** to cover the removal. Paste the filter into **Search** and press Enter.
+
+    ```text
+    eventType eq "group.user_membership.remove"
+    ```
+
+    Expand the event for A and Readers. **Actor** identifies who performed the removal. **Target** identifies the user and group. **Outcome** tells you whether Okta completed it. To compare the earlier add, repeat the search with `group.user_membership.add`.
 4. Compare one-person removal with the **Remove all people in group** option. Explain who would be affected if the group also contained B or granted a shared app. Leave the bulk action unsubmitted.
 
 | Evidence | After both additions | After removing A from Readers |

@@ -21,8 +21,15 @@ Use an isolated Okta Identity Engine org, a dedicated SAML or OIDC test app that
 
 ### 2. Create and verify a scoped denial
 
+![Authentication policies screen showing App sign-in and Okta account management](../../assets/images/manage-groups/authentication-policies.webp)
+
+Choose **App sign-in** to set requirements for the test application.
+
 1. Go to **Security → Authentication Policies → App sign-in → Create policy**. Name it `Lab-GR9-Policy`. Record the test app’s current policy so you can restore it. In the new policy’s **Applications → Add app** view, attach just the disposable integration. Keep the new policy’s catch-all at its default two-factor requirement and confirm both users satisfy it before adding the test rule.
-2. In the policy’s **Rules** tab, click **Add rule**, name it `Lab-GR9-Block`, and set **User’s group membership includes** to `Lab-GR9-Scope`. Leave unrelated conditions at their defaults. Under **THEN**, set **Access is** to **Denied** and save. Verify the rule is above the catch-all.
+2. In the new policy, open **Rules → Add rule** and enter `Lab-GR9-Block`.
+    - Under **IF**, set **User’s group membership includes** to `Lab-GR9-Scope`. Keep unrelated conditions at their defaults.
+    - Under **THEN**, set **Access is** to **Denied** and save. Reopen **Rules** and confirm the deny rule is above the catch-all.
+    - Confirm A is in the scope group, B is outside it, and both users still appear under the test app’s **Assignments → People**.
 3. Start fresh sign-ins in separate browser profiles and launch the app again. Expect A’s attempt to match the deny rule and B’s attempt to proceed under the catch-all after satisfying authentication. Keep both users’ memberships in the app assignment group unchanged.
 4. In **Reports → System Log**, set the time range around both tests and search for `eventType eq "policy.evaluate_sign_on"`. Open the entries corresponding to each user and app attempt. Record the policy context, rule and outcome when present. For B, a challenge can appear before the successful launch. Correlate by user, time, and app or target details.
 

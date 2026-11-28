@@ -19,8 +19,12 @@ Create three empty native groups under **Directory → Groups → Add Group**. U
 
 ### 2. Compare Basic and advanced Preview
 
-1. In **Directory → Groups → Rules → Add Rule**, give the draft rule a temporary name. Select **Use basic condition → Group membership**, choose both source groups, and select `LAB-M2-OEL-Target` under **Then Assign to**. Record the picker wording and the Preview result for each user. Cancel without saving.
-2. Open **Add Rule** again and name it `LAB-M2-OEL-Eligibility`. Set the same target. Select **Use Okta Expression Language (advanced)** and replace the placeholders in this expression with your source IDs:
+![Advanced Add Rule form with the expression field beneath IF and the target group field beneath THEN](../../assets/images/manage-groups/advanced-rule.webp)
+
+1. Open **Directory → Groups → Rules → Add Rule** and name the draft.
+    - Under **IF**, select **Use basic condition → Group membership**. If the selector says **includes any of the following**, select both source groups. Confirm that both names appear in the picker.
+    - Under **THEN → Assign to**, select `LAB-M2-OEL-Target`. Preview A-only, B-only, Both, and Neither. The first three should match when the picker says **any**. Cancel the draft once you record the results.
+2. Open **Add Rule** again and enter `LAB-M2-OEL-Eligibility`. Select **Use Okta Expression Language (advanced)**. Under **THEN → Assign to**, select the same target. Paste the expression below into the large field under **IF** and replace both placeholder IDs with your recorded source group IDs.
 
 ```text
 isMemberOfGroup("SOURCE_A_ID") OR isMemberOfGroup("SOURCE_B_ID")
