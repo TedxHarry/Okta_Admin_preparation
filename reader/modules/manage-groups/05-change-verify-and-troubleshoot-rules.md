@@ -2,15 +2,13 @@
 
 === "Theory"
 
-    **Boot camp goal.** Diagnose a rule that is inactive, misconfigured, still processing, or blocked by an exception. Practice safe edits and distinguish configuration events from membership events.
-
-    ## Start with the idea: Why can a rule match but still fail to add someone?
+    ## Why can a rule match but still fail to add someone?
 
     An eligible user may be missing from a group because the rule is inactive, processing has not completed, the wrong source value is stored, or the user is excluded. An admin can also change a rule only after following the supported edit state.
 
     Suppose a user meets the Department condition, yet a manual removal placed them on the rule's excluded-user list. Re-activating the rule without fixing the exception may leave that user out.
 
-    ### Follow the logical flow
+    ### Diagnose and correct a rule mismatch
 
     1. Check the rule's current status, condition, target groups, and excluded users.
     2. Read the affected user's exact profile value or source membership.
@@ -83,8 +81,6 @@
     [Rule limitations](https://support.okta.com/help/s/article/okta-group-rule-limitations-and-restrictions?language=en_US) · [Group rules](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-about-group-rules.htm)
 
     ## Mastery checkpoint
-
-    Before moving to the next lesson, work these out without looking at the worked answers:
 
     - [ ] Predict the difference between deactivating and deleting a group rule.
     - [ ] Find a user who meets the condition but is excluded. Show the rule, exception, and the current group membership.

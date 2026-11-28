@@ -1,16 +1,8 @@
-# Boot camp primer · Understand groups and access flow
-
-This is the starting point for [Module 2 · Manage Groups](../manage-groups.md). Learn how a group changes access before working with group rules, imported directories, or Group Push. You do not need a provisioning connector for the core labs.
+# Groups and application access
 
 === "Theory"
 
-    ## What you will learn
-
-    By the end of this lesson, you should be able to explain **what a group is**, **why an app assignment and a group membership are separate**, **who owns a membership**, and **why Group Push is different from giving someone access to an app**. You will also predict what happens when a person joins or leaves a group and prove your answer in a test org.
-
-    **Prerequisites:** A disposable Okta Identity Engine org, permission to view and create groups, permission to assign a safe test app, and two non-admin test users. A connected Active Directory (AD) domain or provisioning-enabled app is **optional** and only needed for the advanced exercises.
-
-    ## Start with the problem that groups solve
+    ## Why groups exist
 
     A company has 100 Sales employees. Each needs access to the same application. Assigning the application 100 times is difficult to maintain: every joiner, transfer, or leaver creates another individual change.
 
@@ -22,7 +14,7 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     [Okta · Groups](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-about-groups.htm) · [Okta · Assign a single app to groups](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-assign-app-group.htm)
 
-    ## Build the mental model: five separate things
+    ## Five parts of group-based access
 
     | Object or operation | Question it answers | Example evidence |
     | --- | --- | --- |
@@ -34,7 +26,7 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     A successful **assignment** is not proof that a target account was created. A successful **provisioning operation** is not proof that the person can sign in. A successful **sign-in** does not guarantee the correct role inside the receiving app. Each layer has its own evidence.
 
-    ### Follow one employee through the flow
+    ### From Okta membership to application access
 
     1. **Start with the user.** Confirm the employee has the intended Okta user record.
     2. **Add the user to a group.** Someone or something controls this membership: an Okta admin, a group rule, AD, LDAP, or an application import.
@@ -43,7 +35,7 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     5. **Evaluate sign-in.** The relevant sign-in policy can allow, challenge, or deny the attempt.
     6. **Check in-app permissions.** The receiving app may require a separate group, role, or resource permission.
 
-    **Reason through a transfer:** A person belongs to `Sales` and `All-Employees`. The CRM app is assigned only to Sales; the intranet app is assigned to All-Employees. If the employee leaves Sales but remains in All-Employees, the CRM group-based grant ends while the intranet grant remains. Whether a provisioned CRM account is deactivated depends on the integration settings and any other surviving assignment path.
+    **When an employee transfers:** A person belongs to `Sales` and `All-Employees`. The CRM app is assigned only to Sales; the intranet app is assigned to All-Employees. If the employee leaves Sales but remains in All-Employees, the CRM group-based grant ends while the intranet grant remains. Whether a provisioned CRM account is deactivated depends on the integration settings and any other surviving assignment path.
 
     ## Where does a group's membership come from?
 
@@ -92,7 +84,7 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     The Group Push membership path depends on the application account already existing. Before pushing members, confirm those users are **assigned and provisioned** in the target app. An inactive Okta user is not pushed. Check the specific integration's supported operations and API permissions before starting.
 
-    ### Two examples to choose from
+    ### New and existing target groups
 
     **Target group does not exist:** Select a new, dedicated Okta push group and use Group Push to create the target group in a connector that supports it.
 
@@ -117,7 +109,7 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     [Okta · Groups](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-about-groups.htm) · [Okta · Manually assign people to a group](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-assign-group-people.htm)
 
-    ## Troubleshoot from the symptom, not from a guess
+    ## Troubleshoot group-based access
 
     | What happened? | First checks | What evidence settles it? |
     | --- | --- | --- |
@@ -128,7 +120,7 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     | Imported group member is missing | Import scope, last sync, authoritative source membership | Source directory/app and exact imported group |
     | Group search returns no result | Prefix search, source filter, Advanced Search | Correct group ID/source and chosen search operator |
 
-    The right question is not merely *“Is the user in a group?”* Ask which group, which source owns it, which app assignment is active, and which receiving-system evidence proves the outcome.
+    Use the exact group ID, membership source, application-assignment path, and receiving-system records to identify where access differs from the expected result.
 
 === "Hands-on Lab"
 
@@ -140,17 +132,17 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     | Lab object | Purpose | Created here? |
     | --- | --- | --- |
-    | `LAB-BOOT-Sales` | First source of app access | Yes |
-    | `LAB-BOOT-Shared` | Second, overlapping source of app access | Yes |
-    | `LAB-BOOT-Portal` | Safe test Bookmark App | Yes, if none exists |
+    | `LAB-GRP-Sales` | First source of app access | Yes |
+    | `LAB-GRP-Shared` | Second, overlapping source of app access | Yes |
+    | `LAB-GRP-Portal` | Safe test Bookmark App | Yes, if none exists |
     | User A | Member of Sales only | Reuse existing non-admin test user |
     | User B | Member of both groups | Reuse existing non-admin test user |
 
     ### Task 1: Create and inspect groups
 
     1. Open **Directory → Groups → Add Group**.
-    2. Create `LAB-BOOT-Sales` with description `Boot camp first app-assignment path`.
-    3. Create `LAB-BOOT-Shared` with description `Boot camp second app-assignment path`.
+    2. Create `LAB-GRP-Sales` with description `First app-assignment path`.
+    3. Create `LAB-GRP-Shared` with description `Second app-assignment path`.
     4. Open Sales, choose **Assign people**, find User A and User B, assign both, and finish.
     5. Open Shared and assign **User B only**.
     6. Verify the membership in each group's **People** list and each user's **Groups** view. Record the source and exact group ID.
@@ -166,9 +158,9 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     ### Task 3: Assign the application through both groups
 
-    1. Open **Applications and Resources → Applications**. Add a safe **Bookmark App** if needed, with label `LAB-BOOT-Portal` and URL `https://example.com/`.
+    1. Open **Applications and Resources → Applications**. Add a safe **Bookmark App** if needed, with label `LAB-GRP-Portal` and URL `https://example.com/`.
     2. Open that app's **Assignments** tab, then **Assign → Assign to Groups**.
-    3. Assign `LAB-BOOT-Sales` and `LAB-BOOT-Shared`. Finish the assignment dialog for each.
+    3. Assign `LAB-GRP-Sales` and `LAB-GRP-Shared`. Finish the assignment dialog for each.
     4. Check the app's **Groups** and **People** assignment views. Confirm both User A and User B are assigned.
     5. Optionally sign in as each user in a separate test-user session and inspect the dashboard tile. A Bookmark App does **not** provision a receiving user account.
 
@@ -176,8 +168,8 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     ### Task 4: Change membership and prove the prediction
 
-    1. Remove User A from `LAB-BOOT-Sales`. Verify A belongs to neither assignment group and check the app's **People** assignments again.
-    2. Remove User B from `LAB-BOOT-Sales`. Verify B still belongs to `LAB-BOOT-Shared` and still receives the app assignment.
+    1. Remove User A from `LAB-GRP-Sales`. Verify A belongs to neither assignment group and check the app's **People** assignments again.
+    2. Remove User B from `LAB-GRP-Sales`. Verify B still belongs to `LAB-GRP-Shared` and still receives the app assignment.
     3. Remove User B from Shared. Verify the last group-based assignment path is gone.
     4. In **Reports → System Log**, narrow to the lab time and look for `group.user_membership.remove` events. Compare event user and group IDs with the current group records.
 
@@ -194,7 +186,7 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     ### Optional connector exercise: Group Push or Group Linking
 
-    Run this only if you administer a **disposable, supported provisioning-enabled target application**. If not, read the decision table in Theory and continue to [Lesson 8](08-push-groups-and-link-an-existing-target-group.md) for the full connector-specific lab.
+    This exercise requires a **disposable, supported provisioning-enabled target application** with the necessary Group Push permissions.
 
     1. Confirm the app supports provisioning and Group Push; check Group Linking separately.
     2. Create **two new** Okta groups: one for assigning the app and one for pushing target membership. Do **not** reuse the same group for both.
@@ -207,7 +199,7 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
 
     ### Reset the lab
 
-    Unassign `LAB-BOOT-Portal` from both lab groups, confirm users have no lab-granted assignment, and remove the disposable Bookmark App if you created it for this lab. Remove test memberships, then delete `LAB-BOOT-Sales` and `LAB-BOOT-Shared`. For the optional connector exercise, verify and clean up target memberships **before** removing app assignments or deleting test objects.
+    Unassign `LAB-GRP-Portal` from both lab groups, confirm users have no lab-granted assignment, and remove the disposable Bookmark App if you created it for this lab. Remove test memberships, then delete `LAB-GRP-Sales` and `LAB-GRP-Shared`. For the optional connector exercise, verify and clean up target memberships **before** removing app assignments or deleting test objects.
 
 === "Revision"
 
@@ -239,8 +231,6 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     - [ ] I can choose between Group Push and Group Linking without confusing either with app assignment.
     - [ ] I can show the evidence for the core lab, including group memberships, app assignments, and membership events.
 
-    **Next:** [Lesson 1 · Identify the group and its owner](01-identify-the-group-and-its-owner.md) → [Lesson 2 · Create a group and manage membership](02-create-a-group-and-manage-membership.md).
-
 === "Quiz"
 
     Work through the cases before revealing the answers. Select an option and use **Check answer** for feedback.
@@ -248,10 +238,10 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     <div>
     <fieldset class="lesson-quiz-question">
     <legend>1. An employee belongs to Sales, but Sales is not assigned the CRM app. What is certain? <small>(Choose one)</small></legend>
-    <label><input type="radio" name="bootcamp-quiz-1" value="A"> <span>A. The employee must see CRM on the dashboard</span></label>
-    <label><input type="radio" name="bootcamp-quiz-1" value="B" data-correct> <span>B. Sales membership alone does not grant CRM</span></label>
-    <label><input type="radio" name="bootcamp-quiz-1" value="C"> <span>C. A CRM account has been provisioned</span></label>
-    <label><input type="radio" name="bootcamp-quiz-1" value="D"> <span>D. Group Push will grant CRM access</span></label>
+    <label><input type="radio" name="group-access-quiz-1" value="A"> <span>A. The employee must see CRM on the dashboard</span></label>
+    <label><input type="radio" name="group-access-quiz-1" value="B" data-correct> <span>B. Sales membership alone does not grant CRM</span></label>
+    <label><input type="radio" name="group-access-quiz-1" value="C"> <span>C. A CRM account has been provisioned</span></label>
+    <label><input type="radio" name="group-access-quiz-1" value="D"> <span>D. Group Push will grant CRM access</span></label>
     <button type="button" hidden>Check answer</button>
     <p role="status"></p>
     <details class="revision-answer"><summary>Show answer and explanation</summary>
@@ -263,10 +253,10 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     <div>
     <fieldset class="lesson-quiz-question">
     <legend>2. East and West both assign the same app. User B belongs to both. User B leaves East. What should you expect? <small>(Choose one)</small></legend>
-    <label><input type="radio" name="bootcamp-quiz-2" value="A"> <span>A. The app always disappears</span></label>
-    <label><input type="radio" name="bootcamp-quiz-2" value="B" data-correct> <span>B. The app remains assigned through West</span></label>
-    <label><input type="radio" name="bootcamp-quiz-2" value="C"> <span>C. Okta deletes both groups</span></label>
-    <label><input type="radio" name="bootcamp-quiz-2" value="D"> <span>D. Group Push automatically creates a new account</span></label>
+    <label><input type="radio" name="group-access-quiz-2" value="A"> <span>A. The app always disappears</span></label>
+    <label><input type="radio" name="group-access-quiz-2" value="B" data-correct> <span>B. The app remains assigned through West</span></label>
+    <label><input type="radio" name="group-access-quiz-2" value="C"> <span>C. Okta deletes both groups</span></label>
+    <label><input type="radio" name="group-access-quiz-2" value="D"> <span>D. Group Push automatically creates a new account</span></label>
     <button type="button" hidden>Check answer</button>
     <p role="status"></p>
     <details class="revision-answer"><summary>Show answer and explanation</summary>
@@ -278,10 +268,10 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     <div>
     <fieldset class="lesson-quiz-question">
     <legend>3. AD nests Developers inside IT. Both groups and their effective memberships are imported into Okta. What does Okta retain? <small>(Choose one)</small></legend>
-    <label><input type="radio" name="bootcamp-quiz-3" value="A"> <span>A. Developers as a nested child group inside IT</span></label>
-    <label><input type="radio" name="bootcamp-quiz-3" value="B" data-correct> <span>B. Users as members of each applicable imported group</span></label>
-    <label><input type="radio" name="bootcamp-quiz-3" value="C"> <span>C. No membership information</span></label>
-    <label><input type="radio" name="bootcamp-quiz-3" value="D"> <span>D. Only the parent group</span></label>
+    <label><input type="radio" name="group-access-quiz-3" value="A"> <span>A. Developers as a nested child group inside IT</span></label>
+    <label><input type="radio" name="group-access-quiz-3" value="B" data-correct> <span>B. Users as members of each applicable imported group</span></label>
+    <label><input type="radio" name="group-access-quiz-3" value="C"> <span>C. No membership information</span></label>
+    <label><input type="radio" name="group-access-quiz-3" value="D"> <span>D. Only the parent group</span></label>
     <button type="button" hidden>Check answer</button>
     <p role="status"></p>
     <details class="revision-answer"><summary>Show answer and explanation</summary>
@@ -293,10 +283,10 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     <div>
     <fieldset class="lesson-quiz-question">
     <legend>4. A Finance group already exists in a supported target application. You need to manage that exact group's memberships from Okta. Which feature fits? <small>(Choose one)</small></legend>
-    <label><input type="radio" name="bootcamp-quiz-4" value="A"> <span>A. Create another Finance group with Group Push</span></label>
-    <label><input type="radio" name="bootcamp-quiz-4" value="B" data-correct> <span>B. Group Linking</span></label>
-    <label><input type="radio" name="bootcamp-quiz-4" value="C"> <span>C. Group Rules only</span></label>
-    <label><input type="radio" name="bootcamp-quiz-4" value="D"> <span>D. Ordinary group search</span></label>
+    <label><input type="radio" name="group-access-quiz-4" value="A"> <span>A. Create another Finance group with Group Push</span></label>
+    <label><input type="radio" name="group-access-quiz-4" value="B" data-correct> <span>B. Group Linking</span></label>
+    <label><input type="radio" name="group-access-quiz-4" value="C"> <span>C. Group Rules only</span></label>
+    <label><input type="radio" name="group-access-quiz-4" value="D"> <span>D. Ordinary group search</span></label>
     <button type="button" hidden>Check answer</button>
     <p role="status"></p>
     <details class="revision-answer"><summary>Show answer and explanation</summary>
@@ -308,10 +298,10 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     <div>
     <fieldset class="lesson-quiz-question">
     <legend>5. You search for "Sales" in the ordinary group search. Which name is a prefix match? <small>(Choose one)</small></legend>
-    <label><input type="radio" name="bootcamp-quiz-5" value="A"> <span>A. Global-Sales</span></label>
-    <label><input type="radio" name="bootcamp-quiz-5" value="B" data-correct> <span>B. Sales-East</span></label>
-    <label><input type="radio" name="bootcamp-quiz-5" value="C"> <span>C. PreSales</span></label>
-    <label><input type="radio" name="bootcamp-quiz-5" value="D"> <span>D. Finance-Sales</span></label>
+    <label><input type="radio" name="group-access-quiz-5" value="A"> <span>A. Global-Sales</span></label>
+    <label><input type="radio" name="group-access-quiz-5" value="B" data-correct> <span>B. Sales-East</span></label>
+    <label><input type="radio" name="group-access-quiz-5" value="C"> <span>C. PreSales</span></label>
+    <label><input type="radio" name="group-access-quiz-5" value="D"> <span>D. Finance-Sales</span></label>
     <button type="button" hidden>Check answer</button>
     <p role="status"></p>
     <details class="revision-answer"><summary>Show answer and explanation</summary>
@@ -323,10 +313,10 @@ This is the starting point for [Module 2 · Manage Groups](../manage-groups.md).
     <div>
     <fieldset class="lesson-quiz-question">
     <legend>6. Group Push creates the target group but a member is missing. What should you investigate first? <small>(Choose one)</small></legend>
-    <label><input type="radio" name="bootcamp-quiz-6" value="A"> <span>A. Whether the member has an Okta admin role</span></label>
-    <label><input type="radio" name="bootcamp-quiz-6" value="B" data-correct> <span>B. Whether the member is active, assigned, and provisioned to the target app</span></label>
-    <label><input type="radio" name="bootcamp-quiz-6" value="C"> <span>C. Whether ordinary search matches the last word of the group</span></label>
-    <label><input type="radio" name="bootcamp-quiz-6" value="D"> <span>D. Whether the same group was used as a nested child in Okta</span></label>
+    <label><input type="radio" name="group-access-quiz-6" value="A"> <span>A. Whether the member has an Okta admin role</span></label>
+    <label><input type="radio" name="group-access-quiz-6" value="B" data-correct> <span>B. Whether the member is active, assigned, and provisioned to the target app</span></label>
+    <label><input type="radio" name="group-access-quiz-6" value="C"> <span>C. Whether ordinary search matches the last word of the group</span></label>
+    <label><input type="radio" name="group-access-quiz-6" value="D"> <span>D. Whether the same group was used as a nested child in Okta</span></label>
     <button type="button" hidden>Check answer</button>
     <p role="status"></p>
     <details class="revision-answer"><summary>Show answer and explanation</summary>

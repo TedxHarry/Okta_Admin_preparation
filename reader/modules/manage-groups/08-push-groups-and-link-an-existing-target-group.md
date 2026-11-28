@@ -2,15 +2,13 @@
 
 === "Theory"
 
-    **Boot camp goal.** Distinguish account provisioning from target group membership, choose Group Push or Linking, and verify the mapping and member list inside the receiving system.
-
-    ## Start with the idea: Why are target groups managed separately from app accounts?
+    ## Why are target groups managed separately from app accounts?
 
     Provisioning creates or updates a receiving account. Group Push manages a group and its membership in a supported target application. An employee generally needs that app account before their membership can be pushed.
 
     Suppose the Sales target group does not exist. Use Group Push to create it. If the same group already exists and the connector supports linking, Group Linking can associate the Okta group with the existing target record.
 
-    ### Follow the logical flow
+    ### From app assignment to target group membership
 
     1. Assign and provision a disposable user to the supported application.
     2. Create a separate Okta push group and add that provisioned user.
@@ -104,8 +102,6 @@
     | Preserve a target group | Deactivate to pause the mapping or unlink and leave to end management and retain the group. |
 
     ## Mastery checkpoint
-
-    Before moving to the next lesson, work these out without looking at the worked answers:
 
     - [ ] Explain why an Okta user must be assigned and provisioned before their membership can be pushed.
     - [ ] Choose between creating a new target group and linking an existing target group; identify the required connector support.

@@ -2,15 +2,13 @@
 
 === "Theory"
 
-    **Boot camp goal.** Create a clearly named native group, make a controlled membership change, and verify the audit trail without changing another group's access. **Evidence:** group profile, user/group views, and matching System Log event.
-
-    ## Start with the idea: How is creating a group different from granting access?
+    ## How is creating a group different from granting access?
 
     Creating a group gives Okta a named collection of users. Adding a member changes that collection. An application or policy assignment is another configuration that decides what group membership does.
 
     Suppose an admin creates a Support group and adds two users. Neither user receives an app merely because the group now exists. Assign a disposable app separately, then compare both users' assignments.
 
-    ### Follow the logical flow
+    ### Create and verify group membership
 
     1. Create a native group with an informative name and description.
     2. Add two test users and verify the People list.
@@ -18,7 +16,7 @@
     4. Remove one test user and confirm the other remains.
     5. Read the membership event and verify the intended user's app assignment path, if any.
 
-    A new Finance analyst needs access for a project. Before anyone assigns an app, you need a group with a clear purpose and an accurate member list. In [Lesson 1](01-identify-the-group-and-its-owner.md), you learned to identify the group and its source. Now you will create two Okta groups and show exactly what changes when you remove one membership.
+    A new Finance analyst needs access for a project. The group needs a clear purpose and an accurate member list before an application is assigned.
 
     ## Create a group with a purpose you can explain
 
@@ -84,8 +82,6 @@
     **Exam focus.** Group creation and membership are foundational to the custom app integration use case. Be able to create the intended group, prove the individual membership, and explain where you would look for app assignment or rule-based changes. [Okta Administrator Performance Exam Study Guide](https://certification.okta.com/page/administrator-performance-exam-study-guide)
 
     ## Mastery checkpoint
-
-    Before moving to the next lesson, work these out without looking at the worked answers:
 
     - [ ] Create a disposable group and explain what its name and description tell a later administrator.
     - [ ] Remove one user from that group and confirm a second group is unchanged. Record the exact group and user IDs.
