@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How does an AD user become an Okta user?
+
+    The AD agent reads directory records in scope. Okta evaluates those records against its user-matching configuration. A confirmed match links an existing Okta user to the AD account; a confirmed new record can create a user instead.
+
+    Suppose an employee already has an Okta account. Creating a second one during AD import can split that person's assignments. Verify the source identity and matching result before confirmation.
+
+    ### Follow the logical flow
+
+    1. Choose user and group organizational-unit (OU) scope separately.
+    2. Import the AD account and inspect its source username and identifying attributes.
+    3. Review whether the result matches an existing Okta user or is a new account.
+    4. Confirm the intended result and check its activation setting.
+    5. Verify the resulting Okta account link, profile values, and any imported groups.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     ## Follow a directory record into Okta
 
     A directory import reads users and groups from Active Directory (AD) into Okta. The **organizational unit (OU)** is a container in the AD directory tree. The integration selects user OUs and group OUs separately. Okta can therefore find a user and still miss a group the user belongs to. Check the actual location of each object against its own selection.
@@ -61,6 +77,12 @@
     | Exact match | All selected matching criteria must be met. |
     | Confirmation | Links an existing Okta user or creates a new one. |
     | Full import | Reconciles removed or out-of-scope records. |
+
+    ### Lesson completion checklist
+
+    - [ ] Explain import versus matching versus confirmation.
+    - [ ] Predict why out-of-scope groups may be missing while their users appear.
+    - [ ] Show where to verify the correct existing-user link.
 
 === "Quiz"
 

@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Which way is group data moving?
+
+    An AD group imported into Okta is different from an Okta group pushed to AD. Import reads source-owned memberships; Group Push writes a group and its memberships through a supported target integration. User provisioning and attribute write-back are further separate operations.
+
+    Imagine a group visible in Okta with an AD source. Adding someone manually to an unrelated native Okta group will not fix the AD membership. First identify the exact group, source, and intended direction of change.
+
+    ### Follow the logical flow
+
+    1. For import, select the relevant group and user OU scope in AD.
+    2. Run the supported import and verify source-owned membership in Okta.
+    3. For an outbound action, identify the Okta assignment or push group and enabled provisioning feature.
+    4. Confirm the agent account's permissions for the requested AD write.
+    5. Verify the exact resulting AD user, attribute, or group membership rather than only the Okta configuration.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     An **AD group** is a group object in the directory. When Okta imports it, the import brings an AD-sourced group and its resolved memberships into Okta. An **Okta group** created in Okta can receive direct memberships or members calculated by a group rule. Know which group you are looking at before changing membership.
 
     | Operation | Direction | What to verify |
@@ -45,6 +61,12 @@
     | AD group | Verify source ownership and imported membership. |
     | Native Okta group | Verify rule or direct membership and app assignment. |
     | Group Push | Use a separate group and verify actual membership in AD. |
+
+    ### Lesson completion checklist
+
+    - [ ] Differentiate AD import, user provisioning, attribute write-back, and Group Push.
+    - [ ] Explain why nested AD membership can appear flat in Okta.
+    - [ ] Show the direction and evidence for one inbound and one outbound operation.
 
 === "Quiz"
 

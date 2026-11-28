@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: What is LDAP and which side does Okta connect to?
+
+    Lightweight Directory Access Protocol (LDAP) is a way applications read and work with directory entries. The Okta LDAP Agent reads an existing LDAP directory and can delegate credential checks to it. The separate Okta LDAP Interface serves LDAP requests from applications using Okta's directory.
+
+    A user is absent after LDAP import, even though the service account can connect. The problem might be the search base, object class, filter, or member attribute rather than network connectivity.
+
+    ### Follow the logical flow
+
+    1. Identify whether the task is inbound LDAP Agent integration or the cloud LDAP Interface.
+    2. Configure the directory connection, bind identity, and search bases.
+    3. Define which entries count as users and groups and how membership is represented.
+    4. Test the directory search and import an eligible record.
+    5. If delegated authentication is enabled, test password validation and then a real sign-in separately.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     **Lightweight Directory Access Protocol (LDAP)** is a protocol used to query and work with a directory. The **Okta LDAP Agent** connects to an existing LDAP server so Okta can import directory data and delegate password validation. The **LDAP Interface** is an Okta cloud endpoint that accepts LDAP requests from applications and uses Okta Universal Directory for authentication.
 
     | Product component | Where the request goes |
@@ -49,6 +65,12 @@
     | LDAP Agent | Connects Okta to an existing LDAP directory. |
     | LDAP Interface | Lets LDAP clients connect to the Okta cloud endpoint. |
     | LDAP checks | Verify TLS, bind, search, import and end-user sign-in independently. |
+
+    ### Lesson completion checklist
+
+    - [ ] Explain LDAP Agent versus LDAP Interface without confusing their directions.
+    - [ ] Identify what a base DN, filter, and member attribute control.
+    - [ ] Separate a successful bind from a successful import or sign-in.
 
 === "Quiz"
 

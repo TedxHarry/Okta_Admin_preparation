@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Who checks the password when authentication is delegated?
+
+    With AD delegated authentication, Okta uses the agent to ask the domain controller to validate the user's password. Okta still evaluates the account and its sign-in policies afterward. A correct directory password does not guarantee that every Okta sign-in requirement is satisfied.
+
+    An administrator tests AD credentials successfully, but the user still fails an app sign-in. The password path may be working while MFA enrollment or a policy blocks the later stage.
+
+    ### Follow the logical flow
+
+    1. Identify the connected AD instance and the delegated-authentication setting.
+    2. Check that a healthy agent can reach the domain controller.
+    3. Use the documented delegated-credential test.
+    4. Attempt a real sign-in with a disposable test account.
+    5. Use Okta and AD evidence to separate password validation from later policy or enrollment failure.
+
+    **Try to predict:** Where would you look if the next stage failed? Use the detailed sections below to check prerequisites, limits, and verification evidence.
+
     **Delegated authentication** sends password validation to the directory. For an AD-delegated sign-in, Okta sends the request to an available Okta AD agent, the agent passes the credentials to a domain controller, and the result returns to Okta. Okta evaluates its own session and app sign-in requirements. A valid AD password may satisfy one step and still leave another authenticator or policy requirement to complete.
 
     Okta enables delegated authentication by default for a new AD integration. Inspect the actual instance under **Directory → Directory Integrations → AD instance → Provisioning → Integration → Delegated Authentication**. The **Test Delegated Authentication** control checks the directory credential path. An actual sign-in additionally tests the user's account status, enrollment, policy, and app assignment. Profile sourcing controls who supplies profile data. An integration can delegate passwords to AD while another source supplies the user's profile.
@@ -44,6 +60,12 @@
     | Credential test | Tests directory password validation. |
     | Fresh sign-in | Adds the user state, enrollment and effective Okta policy requirements. |
     | Failover | Verify one agent is unavailable, another available, and a new password attempt succeeds. |
+
+    ### Lesson completion checklist
+
+    - [ ] Trace the credential request from Okta through the agent to AD and back.
+    - [ ] Explain why a successful test does not prove the app can be opened.
+    - [ ] Identify which event or system answers each troubleshooting question.
 
 === "Quiz"
 
