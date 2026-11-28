@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How do you prove why Okta challenged a sign-in?
+
+    A prompt is observable behavior, but it does not identify the policy or signal that caused it. The System Log provides evidence about the evaluated behavior, matched rule, authentication challenge, and final result for a particular attempt.
+
+    Suppose an unfamiliar sign-in prompts for more verification. The behavior result may be POSITIVE, UNKNOWN, or BAD_REQUEST depending on context and history. A prompt can also come from another requirement, so connect the evidence to the same user, app, and attempt time.
+
+    ### Follow the logical flow
+
+    1. Record the test user, app, expected rule, and approximate time.
+    2. Perform one controlled familiar sign-in and capture its outcome.
+    3. Change one test condition, such as an eligible browser or network context, and try again.
+    4. Inspect behavior data, policy evaluation, and authenticator events in **Reports → System Log**.
+    5. Compare the two attempts and explain only what the recorded evidence supports.
+
+    **Check the reasoning:** Before activating or changing a rule, predict what the control user should see. Verify the real outcome before interpreting it.
+
     ## What does the System Log prove?
 
     In **Reports → System Log**, narrow the time range and find the test user's `policy.evaluate_sign_on` and `user.session.start` events. In the relevant event, expand **DebugContext → DebugData** and read the named entries under **Behaviors**, when present. In the policy event, inspect **Target** for the app policy and rule, and **Outcome** for the recorded decision. A single Identity Engine event can include both global session and app evaluations. Then check the separate verification event for the method and its result. [Okta Event Types catalog](https://developer.okta.com/docs/reference/api/event-types/)
@@ -36,6 +52,12 @@
     | Behavior result | Whether Okta recognized a change, lacked history, or lacked input |
     | Policy evaluation | Which rule or requirement Okta evaluated for the session or app |
     | Verification result | Whether an authenticator was used successfully |
+
+    ### Lesson completion checklist
+
+    - [ ] Distinguish a behavior evaluation from an authentication policy decision.
+    - [ ] Explain why an UNKNOWN signal is not the same as NEGATIVE.
+    - [ ] Show how to match a user, time, app, rule, and outcome in System Log.
 
 === "Quiz"
 

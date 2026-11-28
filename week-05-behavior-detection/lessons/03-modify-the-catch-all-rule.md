@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why does the catch-all rule matter?
+
+    Okta evaluates app authentication policy rules in order. The Catch-All Rule applies when no earlier rule matches. Changing it can alter the baseline requirements for every app using that policy, not only the new test user or group.
+
+    Imagine a strict rule for Support users above a permissive fallback. If the first rule does not match, the user reaches the fallback. Placing a broad rule above the specific one could prevent the intended rule from being evaluated at all.
+
+    ### Follow the logical flow
+
+    1. Identify the exact app and which authentication policy is attached.
+    2. Read the existing rules from top to bottom, including the Catch-All Rule.
+    3. Predict which rule matches a target-group user, a control user, and a familiar attempt.
+    4. Change a disposable policy in a safe test org only after checking the apps it governs.
+    5. Repeat the sign-ins and verify the matched rule and authentication requirement.
+
+    **Check the reasoning:** Before activating or changing a rule, predict what the control user should see. Verify the real outcome before interpreting it.
+
     The **Catch-All Rule** describes what happens when an app sign-in attempt reaches the end of the app policy without matching an earlier rule. It provides the baseline authentication requirement for the requests that reach it. Okta starts a new app sign-in policy with a Catch-All Rule that allows access after any two factor types. An existing app policy may have a different configuration, so inspect it before making an exam task change.
 
     ## Predict the result before saving
@@ -35,6 +51,12 @@
     | Which apps receive the fallback change? | The policy's Applications tab |
     | Which request reaches the fallback? | The policy's ordered rules |
     | Why is the user still asked for another factor? | The matched app and global session rules and the user's authentication context |
+
+    ### Lesson completion checklist
+
+    - [ ] Explain first-match rule selection and the fallback purpose.
+    - [ ] Predict the impact of editing a policy shared by multiple apps.
+    - [ ] Verify which rule actually handled a test sign-in.
 
 === "Quiz"
 

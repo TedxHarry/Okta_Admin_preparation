@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why does Okta pay attention to sign-in behavior?
+
+    A password or authenticator can be valid while a sign-in still looks unfamiliar. Behavior Detection compares the context of an attempt with the user's recent successful sign-ins. A policy decides what to do with that information; the behavior signal does not grant or deny access by itself.
+
+    Suppose someone normally signs in from one familiar browser but now uses an unfamiliar browser. Okta can evaluate a New Device behavior. The configured authentication policy determines whether the user must provide additional proof.
+
+    ### Follow the logical flow
+
+    1. Enroll a non-admin test user in the authenticator needed for the test.
+    2. Establish which sign-in attributes Okta can evaluate, such as device, IP, or location.
+    3. Configure or inspect a named behavior definition.
+    4. Find the group and app authentication policy rule that uses the behavior.
+    5. Test a familiar and changed sign-in and check the policy result in System Log.
+
+    **Check the reasoning:** Before activating or changing a rule, predict what the control user should see. Verify the real outcome before interpreting it.
+
     **Behavior Detection** compares a sign-in's context with the user's recent sign-in history. **Sign-in context** is information Okta observes about an attempt, such as the browser or client, public IP address, and location inferred from that address. A **behavior profile** is the history Okta uses to decide what is familiar for that user. The behavior supplies a condition. A policy rule uses that condition to decide what proof it requires.
 
     In this lesson, follow the decision from the user's enrollment through rule selection and the System Log. The [official Administrator Performance Exam study guide](https://certification.okta.com/page/administrator-performance-exam-study-guide) assigns Behavior Detection 30% of Part II. Its tasks cover setting up mobile Okta Verify, configuring a behavior rule for a group, editing the authentication policy's Catch-All Rule, and testing both the policy and behavior.
@@ -40,6 +56,12 @@
     | Which proof starts the Okta session? | Matching Global Session Policy rule |
     | Which proof opens the requested app? | Matching app sign-in rule |
     | Did the test user complete Push? | The user experience and the matching verification event |
+
+    ### Lesson completion checklist
+
+    - [ ] Explain behavior signal versus policy decision.
+    - [ ] Distinguish authenticator enrollment from a sign-in challenge.
+    - [ ] Identify where to verify a behavior value and the rule that consumed it.
 
 === "Quiz"
 
