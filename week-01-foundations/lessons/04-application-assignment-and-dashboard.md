@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: What makes an app tile appear for a user?
+
+    An app integration is Okta's configuration for an application. Assigning it to a user or group makes it available to eligible members, while the End-User Dashboard displays the assigned integrations that are configured to be visible. A Bookmark App provides a safe way to observe assignment without provisioning an account.
+
+    Suppose one user belongs to the Finance group and a second user receives a direct bookmark assignment. Both might see the same tile, but removing Finance membership changes only the first user's group-based path.
+
+    ### Follow the logical flow
+
+    1. Create or choose a disposable Bookmark App.
+    2. Assign it to one test group and verify the member's app assignment.
+    3. Assign it directly to a second user as a comparison.
+    4. Sign in with separate user sessions and observe the dashboard.
+    5. Remove only one route to the app and verify which user still has the assignment.
+
+    **Before the lab:** Predict what the next screen should show. Then use the lab to check your prediction against the real Okta record.
+
     ## What you assign in Okta
 
     An **app integration** is the configuration for an application inside an Okta org. It can hold the address to open, how Okta signs users in, and, for supported integrations, how Okta sends account changes to the application. Creating an integration gives you something to manage in the Admin Console. An **assignment** connects that integration to a user or group so Okta knows who should receive it.
@@ -100,3 +116,10 @@
 
         1. In the lab integration’s **Assignments → People**, find the second test user. Verify you have the individual assignment before selecting the **Unassign** control for that row and confirming.
         2. Confirm the second user’s tile disappears after refresh. Verify the first user still has the tile through `LAB-Finance`. Leave the integration and the Finance group in place for the next lab.
+
+    ### Lesson completion checklist
+
+    - [ ] Distinguish app integration from app assignment.
+    - [ ] Explain direct versus group assignment with a two-user example.
+    - [ ] Show why a bookmark tile is not evidence of target account provisioning.
+

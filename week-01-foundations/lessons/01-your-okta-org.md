@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: What is an Okta org?
+
+    An Okta **org** is one environment with its own users, groups, integrations, and policies. The Admin Console manages these records; the End-User Dashboard shows the apps available to a particular signed-in person.
+
+    Imagine you create a test account in an Integrator org, then open a separate trial org. Not finding that account in the trial is expected: the environments hold different records. Check which org you are using before making changes.
+
+    ### Follow the logical flow
+
+    1. Open the intended org and verify the hostname.
+    2. Use the Admin Console to find an existing test user's profile and status.
+    3. Find one group and inspect the people who belong to it.
+    4. Open a sample app integration and find its assignments.
+    5. Sign in as a test user to compare the administrative configuration with the End-User Dashboard.
+
+    **Before the lab:** Predict what the next screen should show. Then use the lab to check your prediction against the real Okta record.
+
     An Okta **org** is one environment. It holds the users, groups, app integrations, and policies you work with. The **Integrator Free Plan** gives you an Okta org you can use for practice. A **Workforce trial** is another practice environment if you sign up for one. Each has its own records and settings. If you open the trial and search for a user you created in your Integrator org, that user record will still be in the Integrator org. The org you open determines which data and settings you see.
 
     Before you investigate a problem or change a setting, check the org name and the **hostname** in your browser. The hostname is the part of the web address after `https://` and before the next slash. Okta's standard Admin Console hostname includes `-admin`. The org hostname and its corresponding admin hostname can lead to different views of the same environment. The **Admin Console** is where you manage the org. The **End-User Dashboard** shows app tiles for the signed-in user.
@@ -118,3 +134,10 @@
     3. If you cannot find an integration with an **Assignments** tab, stop at the Applications list. You will return to that tab when you configure an integration in Lab 4. [Manage app integration assignments](https://help.okta.com/oie/en-us/Content/Topics/apps/apps-manage-assignments.htm)
 
     [See Okta’s screenshot of the Assignments tab with People and Groups filters](https://support.okta.com/help/s/article/How-to-see-from-which-group-the-user-inherits-the-assignment-for-an-app).
+
+    ### Lesson completion checklist
+
+    - [ ] Explain an org, an Okta user record, a group, and an app integration.
+    - [ ] Identify the difference between the Admin Console and End-User Dashboard.
+    - [ ] Verify the exact org before troubleshooting an allegedly missing user.
+

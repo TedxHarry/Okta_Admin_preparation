@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: Why can a saved user still be unable to sign in?
+
+    Creating a user and activating the user are separate lifecycle steps. The user profile holds values such as login and email. The account status shows whether the account is waiting, active, locked, or in another lifecycle state.
+
+    Imagine two test users: one is activated immediately, and the other is saved for activation later. Both can appear in **Directory → People**, but their next sign-in steps differ.
+
+    ### Follow the logical flow
+
+    1. Create two uniquely named test accounts with approved fictional data.
+    2. Activate one through the configured setup path and leave the other pending.
+    3. Read each user's status and profile before attempting a sign-in.
+    4. Complete the required setup for the activated user.
+    5. Verify the resulting status and explain the difference from the pending account.
+
+    **Before the lab:** Predict what the next screen should show. Then use the lab to check your prediction against the real Okta record.
+
     ## What Okta creates when you add a person
 
     When you select **Add person** and save the form, Okta creates a **user account** in the current org. That account is the record you open when you need to see who the user is, check their status, or manage their access.
@@ -85,3 +101,10 @@
 
         1. In **Directory → People**, select either test user's name.
         2. Open **Profile**. Locate the username and primary email you entered. The profile shows the information Okta saved. Return to the People list to see the account's **Status** alongside the user record.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain why creation and activation are not identical.
+    - [ ] Find a saved profile value and the corresponding account status.
+    - [ ] Predict which of two newly created accounts can start using Okta.
+

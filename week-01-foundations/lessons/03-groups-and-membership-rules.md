@@ -2,6 +2,22 @@
 
 === "Theory"
 
+    ## Start here: How does a Department value become group membership?
+
+    A profile attribute is information about a user. A group is a collection of users. An Okta group rule can read the user's Department and automatically manage membership in a target group. The group can then be used by an application assignment or a policy.
+
+    Suppose two users have Finance in their Department field, but only one is in the Finance group. The reason might be a manual group, an inactive rule, a different source value, or an exception. Check the actual membership method rather than assuming Department alone grants access.
+
+    ### Follow the logical flow
+
+    1. Read the exact Department value on two test users.
+    2. Create a disposable Okta group to hold rule-managed members.
+    3. Create and preview a rule that tests the intended profile value.
+    4. Activate the rule and inspect the group's member list.
+    5. Change a test user's Department or exception state and verify the new membership.
+
+    **Before the lab:** Predict what the next screen should show. Then use the lab to check your prediction against the real Okta record.
+
     ## What an Okta group represents
 
     A **group** is a collection of user accounts in an org. **Membership** is the relationship between a particular user and that group. Open **Directory → Groups**, select a group, and open **People** to see that relationship from the group side.
@@ -326,3 +342,10 @@
         2. Deactivate the expression rule and confirm **Inactive**. Choose **Actions → Edit** and change the condition to `user.department == "Lab-Operations"`. Keep the target group and the exception from Task 8. Save and activate.
         3. After processing, check `LAB-Finance-Expression → People`. Expect the second test user, whose Department is `Lab-Operations`, to appear. The first test user should stay outside. Check the saved Department, rule status, target, and exceptions if the result differs.
         4. Deactivate the expression rule again. Before editing, open **People** in the expression group and check that the second user's existing membership is still there. Return to **Rules → Actions → Edit** and restore `user.department == "Lab-Finance"`. Save and activate. Verify the second user leaves the expression group and the first user's exception still applies. Check that the first user still belongs to the original `LAB-Finance` group.
+
+    ### Lesson completion checklist
+
+    - [ ] Explain attribute, rule, group, and app assignment as four separate concepts.
+    - [ ] Predict who qualifies before activating a rule.
+    - [ ] Show where to find a membership error or rule exception.
+
