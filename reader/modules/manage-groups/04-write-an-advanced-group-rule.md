@@ -4,6 +4,20 @@
 
     **Boot camp goal.** Translate requirements into an explicit Boolean condition, distinguish AND from OR, and prove the expression with test users representing every relevant combination.
 
+    ## Start with the idea: When do you need an advanced group-rule expression?
+
+    When membership depends on several conditions, a Boolean expression describes which combinations qualify. AND requires both conditions, OR accepts either, and NOT reverses a condition. Test the expression with more than one user.
+
+    Suppose an employee needs membership in two source groups before receiving a target group. A user in only one group should fail an AND condition. A user in both groups should match.
+
+    ### Follow the logical flow
+
+    1. State the business condition without technical syntax.
+    2. Draw a small truth table for A-only, B-only, both, and neither.
+    3. Write the matching Okta Expression Language condition using exact source group IDs.
+    4. Preview all four test users before activating the disposable rule.
+    5. Verify target membership and change one input to prove the expression reacts as expected.
+
     A contractor belongs to the Finance population group. An employee also belongs to Finance and has completed the required training. The access request says both memberships are required. In [Lesson 3](03-build-and-test-a-basic-group-rule.md), you used a Basic rule to test one source. In this lesson, you will express exactly which combinations qualify and prove the result before activating the rule.
 
     ## Decide who should qualify

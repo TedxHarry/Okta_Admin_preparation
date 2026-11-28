@@ -4,6 +4,20 @@
 
     **Boot camp goal.** Diagnose a rule that is inactive, misconfigured, still processing, or blocked by an exception. Practice safe edits and distinguish configuration events from membership events.
 
+    ## Start with the idea: Why can a rule match but still fail to add someone?
+
+    An eligible user may be missing from a group because the rule is inactive, processing has not completed, the wrong source value is stored, or the user is excluded. An admin can also change a rule only after following the supported edit state.
+
+    Suppose a user meets the Department condition, yet a manual removal placed them on the rule's excluded-user list. Re-activating the rule without fixing the exception may leave that user out.
+
+    ### Follow the logical flow
+
+    1. Check the rule's current status, condition, target groups, and excluded users.
+    2. Read the affected user's exact profile value or source membership.
+    3. Preview the user and compare with a known matching control.
+    4. Deactivate the rule before editing, where required; correct the intended input or exception.
+    5. Reactivate and verify the group membership and matching System Log event.
+
     A user’s Department matches the rule, but the user is missing from the target group. Start by checking the rule state, the user’s profile and status, and the rule’s exclusions. Then use the group member list and System Log to verify the outcome.
 
     ### Read the rule state and user state separately

@@ -4,6 +4,20 @@
 
     **Boot camp goal.** Trace every app-assignment path for a user, then decide which group supplies app-specific values when more than one assigned group applies.
 
+    ## Start with the idea: Why can an app remain after a group is removed?
+
+    A person may receive an app through more than one group or through a direct assignment. When two assigned groups provide different app-specific values, the app's group priority can affect which value applies.
+
+    Suppose East and West both assign a travel app, while East also supplies a specific app value. Removing the person from East may leave the app assigned through West, but the inherited value may change.
+
+    ### Follow the logical flow
+
+    1. List every group and individual assignment path for one user.
+    2. Identify which app is assigned through each path.
+    3. Predict what remains if the user leaves one group.
+    4. For a supported test app, inspect group priority and any inherited app values.
+    5. Change one path in the lab and verify both app assignment and app-specific fields.
+
     A user belongs to two groups that both assign the same app. Removing one membership may leave the app assigned. The remaining group can also supply a different app role or license. To predict the result, trace the active assignment paths first, then inspect the values the user inherits.
 
     ### Trace the app assignment

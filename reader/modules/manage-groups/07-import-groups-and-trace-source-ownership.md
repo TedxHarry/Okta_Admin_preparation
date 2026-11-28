@@ -4,6 +4,20 @@
 
     **Boot camp goal.** Locate the system that owns an imported group, verify scope and synchronization, and explain why nested AD membership may appear flat in Okta.
 
+    ## Start with the idea: Why does an imported group behave differently?
+
+    Group import reads group records from a source directory or application. The imported group's membership normally belongs to that source. A separate native Okta group with the same name is a different record.
+
+    Suppose a group is in AD and also imported from Microsoft 365. Okta can show duplicate business names. You need the exact source and group ID to know which copy grants an app.
+
+    ### Follow the logical flow
+
+    1. Identify the directory or app that holds the authoritative group.
+    2. Check import scope and enabled group-import settings.
+    3. Import and inspect the exact resulting Okta group ID and members.
+    4. Change one allowed membership at its source and run the relevant sync.
+    5. Verify the imported result; check nested-group scope and duplicated records if the output differs.
+
     You find two groups named Travel in Okta. One came from Active Directory and the other from Microsoft Office 365. Before changing membership, identify the exact record, its source integration, and which record supplies the app assignment. Two imports can represent the same business group without producing the same Okta group record.
 
     ### Identify the owner of the membership
